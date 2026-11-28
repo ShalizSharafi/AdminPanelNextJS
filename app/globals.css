@@ -7,6 +7,7 @@
 @theme inline {
  --color-brandBlue:#02535C;
  --color-brandGreen:#088178;
+ --color-lightGraySmallText:#B0B8BF;
  --font-heading:var(--font-sans);
  --font-sans:var(--font-sans);
  --color-sidebar-ring:var(--sidebar-ring);
@@ -64,6 +65,18 @@
   html {
     @apply font-sans;
  }
+}
+
+@layer utilities{
+  .row{
+    @apply flex w-full flex-wrap
+  }
+}
+
+@layer components{
+  .formPlatformButtons{
+    @apply w-1/3 grow p-5 bg-accent-foreground rounded-[10px]
+  }
 }
 
 :root {

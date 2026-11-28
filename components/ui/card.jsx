@@ -112,9 +112,9 @@ function CardFooter({
 export {
   Card,
   CardHeader,
-  CardFooter,
-  CardTitle,
-  CardAction,
+  CardFooter, ///the bottom
+  CardTitle, 
+  CardAction, ///btns
   CardDescription,
-  CardContent,
+  CardContent,///the actual form
 }
