@@ -1,15 +1,22 @@
 import React from 'react'
 import Link from 'next/link'
+import { FcGoogle } from 'react-icons/fc'
+import { FaFacebook } from 'react-icons/fa'
 
 export default function FormPlatformButton() {
+      const platforms = [{name:'Google',href:'#',Icon:FcGoogle},
+        {name:'Facebook',href:'#',Icon:FaFacebook}
+      ]
   return (
-    <ul className='w-full flex gap-5 items-center '>
-      <li className='formPlatformButtons'><Link className='w-full h-full flex items-center justify-center gap-2.5' href='#'>
-       <span></span><span>Google</span>
+    <ul className='w-full flex gap-5 items-center'>
+      {platforms.map(({name,href,Icon})=>{
+        return(
+          <li key={name} className='formPlatformButtons'><Link className='w-full h-full flex items-center justify-center gap-2.5' href={href}>
+      <Icon size={25}/>
+       <span className='text-black font-bold'>{name}</span>
       </Link></li>
-      <li className='formPlatformButtons'><Link className='w-full h-full flex items-center justify-center gap-2.5' href='#'>
-       <span></span><span>FaceBook</span>
-      </Link></li>
+        )
+      })}
     </ul>
   )
 }

@@ -3,6 +3,8 @@ import FormHeader from './FormHeader'
 import FormTopPicture from './FormTopPicture'
 import { Card } from '../ui/card'
 import FormTitle from './FormTitle'
+import FormContentTop from './FormContentTop'
+import FormContent from './FormContent'
 
 export default function FormLayout({src,alt,title,titleInfo}) {
   return (
@@ -11,6 +13,8 @@ export default function FormLayout({src,alt,title,titleInfo}) {
       <FormTopPicture src={src} alt={alt}/>
       {/* other parts of the form come here  */}
       <FormTitle title={title} titleInfo={titleInfo}/>
+      <FormContentTop/>
+      <FormContent/>
     </Card>
   )
 }
