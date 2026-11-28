@@ -11,9 +11,9 @@ export default function FormPlatformButton() {
     <ul className='w-full flex gap-5 items-center'>
       {platforms.map(({name,href,Icon})=>{
         return(
-          <li key={name} className='formPlatformButtons'><Link className='w-full h-full flex items-center justify-center gap-2.5' href={href}>
+          <li key={name} className='formPlatformButtons'><Link className='w-full rounded-[10px] h-full flex items-center justify-center gap-2.5 overflow-hidden' href={href}>
       <Icon size={25}/>
-       <span className='text-black font-bold'>{name}</span>
+       <span className='text-black font-bold text-[13px] lg:text-[16px]'>{name}</span>
       </Link></li>
         )
       })}
