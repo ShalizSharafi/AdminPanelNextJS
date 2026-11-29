@@ -22,7 +22,11 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <main className="w-full flex items-center justify-center p-5 lg:py-10 lg:px-0 bg-brandBlue">
+          {children}
+        </main>
+        </body>
     </html>
   )
 }

@@ -1,10 +1,16 @@
 import React from 'react'
+import FormLayout from '@/components/formAuthComponents/FormLayout'
 
 export default function page() {
+  const inputs = [
+    {name:'email',type:'email',placeholder:'Email'},
+    {name:'password',type:'password',placeholder:'Password'}
+  ]
   return (
-   <h1>here comes the sign in part + admin demo btn</h1>
+    <FormLayout src='/formPics/signinPic.webp' alt='image' title='Welcome Back' titleInfo='Log in with your email and password to access the admin panel.' inputs={inputs} btnAction='sign up' text={`Don't have an account?`} option='sign up' href='/welcome'/>
   )
 }
+
 
 
 // https://sellzy-dashboard-next.netlify.app/signin

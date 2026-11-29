@@ -24,7 +24,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     setValue({...values,[e.target.name]:e.target.value})
   }
   return (
-    <Card className='w-full lg:w-1/3 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
+    <Card className='w-full md:w-3/5  lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
       <FormTopPicture src={src} alt={alt}/>
       {/* other parts of the form come here  */}
