@@ -39,7 +39,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
         </FormContent>
         <FormTerms/>
-        <FormSubmitButton btnAction={btnAction}/>
+        <FormSubmitButton btnAction={btnAction} href={href}/>
       </form>
       <FormFooter text={text} option={option} href={href}/>
     </Card>
