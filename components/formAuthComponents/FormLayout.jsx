@@ -7,8 +7,11 @@ import FormContentTop from './FormContentTop'
 import FormContent from './FormContent'
 import FormInput from './FormInput'
 import { useState } from 'react'
+import FormTerms from './FormTerms'
+import FormSubmitButton from './FormSubmitButton'
+import FormFooter from './FormFooter'
 
-export default function FormLayout({src,alt,title,titleInfo,inputs}) {
+export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href}) {
   const initialValues = {} 
   inputs.forEach((input)=>{
       initialValues[input.name] = '' //which is the same as {userName:'',password:'',email:'',confirm:''} , these keys are the things inside name attribute. the [] makes it dynamic.
@@ -21,7 +24,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs}) {
     setValue({...values,[e.target.name]:e.target.value})
   }
   return (
-    <Card className='w-full lg:w-1/2 flex flex-wrap p-5 lg:p-8 rounded-2xl bg-white *:border *:border-black '>
+    <Card className='w-full lg:w-1/3 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
       <FormTopPicture src={src} alt={alt}/>
       {/* other parts of the form come here  */}
@@ -31,11 +34,14 @@ export default function FormLayout({src,alt,title,titleInfo,inputs}) {
       <div className='w-full flex items-center relative justify-center orBefore orAfter'>
        <span className='or'>Or</span>
       </div>
-      <form action="submit" className='w-full flex flex-wrap '>
+      <form action="submit" className='w-full flex flex-wrap gap-5 '>
         <FormContent>
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
         </FormContent>
+        <FormTerms/>
+        <FormSubmitButton btnAction={btnAction}/>
       </form>
+      <FormFooter text={text} option={option} href={href}/>
     </Card>
   )
 }
