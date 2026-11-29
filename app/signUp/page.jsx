@@ -1,10 +1,15 @@
 import FormLayout from '@/components/formAuthComponents/FormLayout'
-import React from 'react'
 
 export default function page() {
+     
+    const inputs = [
+       {placeholder:'Name',type:'text', name:'name' }
+      ,{placeholder:'Email',type:'email', name:'email'}
+      ,{placeholder:'Password',type:'password', name:'password'}
+      ,{placeholder:'Confirm Password',type:'password', name:'confirmPassword'}]
   return (
    <main className='w-full flex items-center justify-center p-10 lg:py-16 lg:px-0 bg-brandBlue'>
-      <FormLayout src='/formPics/signupPic.webp' alt='image' title='sign up' titleInfo='First Create our platform? Sign up in with seconds.'/>
+      <FormLayout src='/formPics/signupPic.webp' alt='image' title='sign up' titleInfo='First Create our platform? Sign up in with seconds.' inputs={inputs}/>
    </main>
   )
 }

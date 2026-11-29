@@ -1,12 +1,25 @@
-import React from 'react'
+'use client'
 import FormHeader from './FormHeader'
 import FormTopPicture from './FormTopPicture'
 import { Card } from '../ui/card'
 import FormTitle from './FormTitle'
 import FormContentTop from './FormContentTop'
 import FormContent from './FormContent'
+import FormInput from './FormInput'
+import { useState } from 'react'
 
-export default function FormLayout({src,alt,title,titleInfo}) {
+export default function FormLayout({src,alt,title,titleInfo,inputs}) {
+  const initialValues = {} 
+  inputs.forEach((input)=>{
+      initialValues[input.name] = '' //which is the same as {userName:'',password:'',email:'',confirm:''} , these keys are the things inside name attribute. the [] makes it dynamic.
+  })
+  const [values,setValue] = useState(initialValues) 
+  // const [values,setValue] = useState( {userName:'',password:'',email:'',confirm:''}) 
+  //
+
+  const handleChange = (e)=>{
+    setValue({...values,[e.target.name]:e.target.value})
+  }
   return (
     <Card className='w-full lg:w-1/2 flex flex-wrap p-5 lg:p-8 rounded-2xl bg-white *:border *:border-black '>
       <FormHeader/>
@@ -18,7 +31,11 @@ export default function FormLayout({src,alt,title,titleInfo}) {
       <div className='w-full flex items-center relative justify-center orBefore orAfter'>
        <span className='or'>Or</span>
       </div>
-      <FormContent/>
+      <form action="submit" className='w-full flex flex-wrap *:border *:border-blue-400'>
+        <FormContent>
+          {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
+        </FormContent>
+      </form>
     </Card>
   )
 }
