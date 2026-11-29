@@ -31,7 +31,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs}) {
       <div className='w-full flex items-center relative justify-center orBefore orAfter'>
        <span className='or'>Or</span>
       </div>
-      <form action="submit" className='w-full flex flex-wrap *:border *:border-blue-400'>
+      <form action="submit" className='w-full flex flex-wrap '>
         <FormContent>
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
         </FormContent>

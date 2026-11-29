@@ -5,7 +5,7 @@ export default function FormContent({children}) {
 
   return (
   
-     <CardContent className={`w-full flex flex-wrap`}>
+     <CardContent className={`w-full flex p-0 gap-5 flex-wrap`}>
       {children}
      </CardContent>
 
