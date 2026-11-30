@@ -25,6 +25,10 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
   const handleChange = (e)=>{
     setValue({...values,[e.target.name]:e.target.value})
   }
+
+  const handleSubmit = (e)=>{
+    e.preventDefault()
+  }
   return (
     <Card className='w-full md:w-3/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
@@ -34,7 +38,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       <FormContentTop/>
       {/* /////or//// */}
       <FormSpan span={span}/>
-      <form action="submit" className='w-full flex flex-wrap gap-5 '>
+      <form onSubmit={handleSubmit} className='w-full flex flex-wrap gap-5 '>
         <FormContent>
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
         </FormContent>
