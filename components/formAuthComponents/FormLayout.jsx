@@ -10,8 +10,10 @@ import { useState } from 'react'
 import FormTerms from './FormTerms'
 import FormSubmitButton from './FormSubmitButton'
 import FormFooter from './FormFooter'
+import FormSpan from './FormSpan'
+import FormDemoButton from './FormDemoButton'
 
-export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href}) {
+export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href,span}) {
   const initialValues = {} 
   inputs.forEach((input)=>{
       initialValues[input.name] = '' //which is the same as {userName:'',password:'',email:'',confirm:''} , these keys are the things inside name attribute. the [] makes it dynamic.
@@ -24,16 +26,14 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     setValue({...values,[e.target.name]:e.target.value})
   }
   return (
-    <Card className='w-full md:w-3/5  lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
+    <Card className='w-full md:w-3/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
       <FormTopPicture src={src} alt={alt}/>
       {/* other parts of the form come here  */}
       <FormTitle title={title} titleInfo={titleInfo}/>
       <FormContentTop/>
       {/* /////or//// */}
-      <div className='w-full flex items-center relative justify-center orBefore orAfter'>
-       <span className='or'>Or</span>
-      </div>
+      <FormSpan span={span}/>
       <form action="submit" className='w-full flex flex-wrap gap-5 '>
         <FormContent>
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder} value={values[val.name]} onChange={handleChange} type={val.type} name={val.name}/>)}
@@ -41,6 +41,14 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
         <FormTerms/>
         <FormSubmitButton btnAction={btnAction} href={href}/>
       </form>
+      {title === 'Welcome Back' && (<FormSpan title={title} span='Demo Logins'/>)}
+
+      {title === 'Welcome Back' && (
+        <div className='w-full flex items-center gap-5 '>
+          {['Admin Demo','Seller Demo'].map((item)=> <FormDemoButton key={item} href='/admin' DemoButtonText={item}/>)}
+        </div>
+      )}
+
       <FormFooter text={text} option={option} href={href}/>
     </Card>
   )
