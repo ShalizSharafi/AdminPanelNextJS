@@ -6,15 +6,16 @@ import FormTitle from './FormTitle'
 import FormContentTop from './FormContentTop'
 import FormContent from './FormContent'
 import FormInput from './FormInput'
-// import { useState } from 'react'
 import FormTerms from './FormTerms'
 import FormSubmitButton from './FormSubmitButton'
 import FormFooter from './FormFooter'
 import FormSpan from './FormSpan'
 import FormDemoButton from './FormDemoButton'
 import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { signInRules, signUpRules } from '@/app/validation/authSchema'
 
-export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href,span}) {
+export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href,span,formType}) {
   // const initialValues = {} 
   // inputs.forEach((input)=>{
   //     initialValues[input.name] = '' //which is the same as {userName:'',password:'',email:'',confirm:''} , these keys are the things inside name attribute. the [] makes it dynamic.
@@ -23,13 +24,20 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
   // const [values,setValue] = useState(initialValues) 
   // const [values,setValue] = useState( {userName:'',password:'',email:'',confirm:''}) 
   //
+  let rules
 
+   if(formType === 'signIn') rules = signInRules
+    else rules = signUpRules
 
-  const {register,handleSubmit} = useForm()
+  const {register,handleSubmit,formState:{errors}} = useForm({
+    resolver:zodResolver(rules)
+  })
 
   // const handleChange = (e)=>{
   //   setValue({...values,[e.target.name]:e.target.value})
   // }
+
+ 
 
   const onSubmit = (data)=>{
     console.log(data)
@@ -45,7 +53,8 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       <FormSpan span={span}/>
       <form onSubmit={handleSubmit(onSubmit)} className='w-full flex flex-wrap gap-5 '>
         <FormContent>
-          {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder}  type={val.type} {...register(val.name)} />)}
+          {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder}  type={val.type} {...register(val.name)}  errors={errors[val.name]?.message} />)} 
+          {/* //// errors[val.name] could be like errors.email and the ?. means if we have given it a message */}
         </FormContent>
         <FormTerms/>
         <FormSubmitButton btnAction={btnAction} href={href}/>

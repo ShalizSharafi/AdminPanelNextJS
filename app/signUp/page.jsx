@@ -1,5 +1,6 @@
 import FormLayout from '@/components/formAuthComponents/FormLayout'
 
+
 export default function page() {
      
     const inputs = [
@@ -9,7 +10,7 @@ export default function page() {
       ,{placeholder:'Confirm Password',type:'password', name:'confirmPassword'}]
   return (
    
-      <FormLayout src='/formPics/signupPic.webp' alt='image' title='sign up' titleInfo='First Create our platform? Sign up in with seconds.' inputs={inputs} btnAction='sign up' text='I already have an account?' option='sign in' href='/' span='or'/>
+      <FormLayout src='/formPics/signupPic.webp' alt='image' title='sign up' titleInfo='First Create our platform? Sign up in with seconds.' inputs={inputs} btnAction='sign up' text='I already have an account?' option='sign in' href='/' span='or' formType='signUp'/>
  
   )
 }
