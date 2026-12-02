@@ -80,6 +80,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
      if(!error) {
       setAuthError('')
       const role = userData.user.user_metadata.role
+      console.log('role:', role)
 
       if(role === 'user'){
         router.push('/welcome')

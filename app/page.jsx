@@ -1,6 +1,9 @@
 import React from 'react'
 import FormLayout from '@/components/formAuthComponents/FormLayout'
 
+export const metadata = {
+  title: 'Sign In | Hourglass - Admin Dashboard',
+}
 
 export default function page() {
   const inputs = [
