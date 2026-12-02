@@ -16,6 +16,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { signInRules, signUpRules } from '@/app/validation/authSchema'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href,span,formType}) {
   // const initialValues = {} 
@@ -33,7 +34,9 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
 
   const {register,handleSubmit,formState:{errors}} = useForm({
     resolver:zodResolver(rules)
-  })
+  }) ///this contains React Hook Form's `errors`
+
+  const [authError,setAuthError] = useState('') //Supabase's `error`
 
   // const handleChange = (e)=>{
   //   setValue({...values,[e.target.name]:e.target.value})
@@ -58,7 +61,12 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     console.log(userData)
     console.log(error)
     ////check the role
-    if(!error) router.push('/welcome')
+    if(!error){
+      router.push('/welcome')
+      setAuthError('')
+    }else{
+      setAuthError(error.message)
+    }
   }else{
     ///SIGNIN side
     // supaBase
@@ -70,6 +78,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     console.log(error)
     ///check the role
      if(!error) {
+      setAuthError('')
       const role = userData.user.user_metadata.role
 
       if(role === 'user'){
@@ -77,6 +86,8 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       }else if(role === 'admin'){
         router.push(`/admin`)
       }
+    }else{
+      setAuthError(error.message)
     }
   }
  }
@@ -99,6 +110,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
           {/* //// errors[val.name] could be like errors.email and the ?. means if we have given it a message */}
         </FormContent>
         <FormTerms register={register} error={errors.terms?.message}/>
+        {authError && <p className='w-full flex items-center justify-start text-red-600'>{authError}</p>}
         <FormSubmitButton btnAction={btnAction} href={href}/>
       </form>
       {title === 'Welcome Back' && (<FormSpan title={title} span='Demo Logins'/>)}
