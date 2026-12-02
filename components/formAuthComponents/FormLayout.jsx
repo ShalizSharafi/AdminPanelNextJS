@@ -98,7 +98,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
           {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder}  type={val.type} {...register(val.name)}  error={errors[val.name]?.message} />)} 
           {/* //// errors[val.name] could be like errors.email and the ?. means if we have given it a message */}
         </FormContent>
-        <FormTerms/>
+        <FormTerms register={register} error={errors.terms?.message}/>
         <FormSubmitButton btnAction={btnAction} href={href}/>
       </form>
       {title === 'Welcome Back' && (<FormSpan title={title} span='Demo Logins'/>)}
