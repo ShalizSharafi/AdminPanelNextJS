@@ -32,17 +32,17 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
    if(formType === 'signIn') rules = signInRules
     else rules = signUpRules
 
-  const {register,handleSubmit,formState:{errors}} = useForm({
+  const {register,handleSubmit,formState:{errors,isSubmitting}} = useForm({
     resolver:zodResolver(rules)
-  }) ///this contains React Hook Form's `errors`
+  }) ///this contains React Hook Form's `errors`, here errors are based on zod's rules. isSubmitting is provided by React Hook Form. We don't create it with useState
 
-  const [authError,setAuthError] = useState('') //Supabase's `error`
+  const [authError,setAuthError] = useState('') //Supabase's `error` for authentication errors
 
   // const handleChange = (e)=>{
   //   setValue({...values,[e.target.name]:e.target.value})
   // }
 
-   const router = useRouter()
+  const router = useRouter()
 
  const onSubmit = async (data)=>{
   ///signup side
@@ -56,7 +56,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
           role:'user'
         }
       }
-    })
+    }) ///userdata gives us session,user and errors
 
     console.log(userData)
     console.log(error)
@@ -111,7 +111,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
         </FormContent>
         <FormTerms register={register} error={errors.terms?.message}/>
         {authError && <p className='w-full flex items-center justify-start text-red-600'>{authError}</p>}
-        <FormSubmitButton btnAction={btnAction} href={href}/>
+        <FormSubmitButton btnAction={btnAction} href={href} isSubmitting={isSubmitting}/>
       </form>
       {title === 'Welcome Back' && (<FormSpan title={title} span='Demo Logins'/>)}
 
