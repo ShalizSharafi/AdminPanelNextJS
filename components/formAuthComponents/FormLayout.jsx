@@ -42,6 +42,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
    const router = useRouter()
 
  const onSubmit = async (data)=>{
+  ///signup side
   if(formType === 'signUp'){
     // /supbase
     const {data: userData, error} = await supabase.auth.signUp({
@@ -59,6 +60,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     ////check the role
     if(!error) router.push('/welcome')
   }else{
+    ///SIGNIN side
     // supaBase
     const {data:userData , error} = await supabase.auth.signInWithPassword({
       email: data.email,
@@ -69,7 +71,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
     ///check the role
      if(!error) {
       const role = userData.user.user_metadata.role
-      
+
       if(role === 'user'){
         router.push('/welcome')
       }else if(role === 'admin'){
@@ -83,7 +85,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
 
 
   return (
-    <Card className='w-full md:w-3/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
+    <Card className='w-full md:w-4/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
       <FormTopPicture src={src} alt={alt}/>
       {/* other parts of the form come here  */}
