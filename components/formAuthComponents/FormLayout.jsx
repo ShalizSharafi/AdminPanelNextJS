@@ -14,6 +14,7 @@ import FormDemoButton from './FormDemoButton'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { signInRules, signUpRules } from '@/app/validation/authSchema'
+import { supabase } from '@/lib/supabase'
 
 export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,text,option,href,span,formType}) {
   // const initialValues = {} 
@@ -39,9 +40,25 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
 
  
 
-  const onSubmit = (data)=>{
-    console.log(data)
+ const onSubmit = async (data)=>{
+  if(formType === 'signUp'){
+    // /supbase
+    const {data: userData, error} = await supabase.auth.signUp({
+      email : data.email,
+      password : data.password
+    })
+    console.log(userData)
+console.log(error)
+  }else{
+    // supaBase
+    const {data:userData , error} = await supabase.auth.signInWithPassword({
+      email: data.email,
+      password: data.password
+    })
+    console.log(userData)
+console.log(error)
   }
+ }
 
   return (
     <Card className='w-full md:w-3/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
