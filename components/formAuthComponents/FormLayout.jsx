@@ -42,6 +42,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
   const onSubmit = (data)=>{
     console.log(data)
   }
+
   return (
     <Card className='w-full md:w-3/5 lg:w-2/5 flex flex-wrap p-5! !lg:p-8 rounded-2xl bg-white '>
       <FormHeader/>
@@ -53,7 +54,7 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       <FormSpan span={span}/>
       <form onSubmit={handleSubmit(onSubmit)} className='w-full flex flex-wrap gap-5 '>
         <FormContent>
-          {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder}  type={val.type} {...register(val.name)}  errors={errors[val.name]?.message} />)} 
+          {inputs.map((val)=> <FormInput key={val.name} placeholder={val.placeholder}  type={val.type} {...register(val.name)}  error={errors[val.name]?.message} />)} 
           {/* //// errors[val.name] could be like errors.email and the ?. means if we have given it a message */}
         </FormContent>
         <FormTerms/>
