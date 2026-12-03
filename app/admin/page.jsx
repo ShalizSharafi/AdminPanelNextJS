@@ -6,7 +6,7 @@ export const metadata = {
 
 export default function page() {
   return (
-    <h1>admin panel comes here</h1>
+    <h1>text admin things inner contents assemble here more like homepage and rhen we navigate with [], don't forget</h1>
   )
 }
 
