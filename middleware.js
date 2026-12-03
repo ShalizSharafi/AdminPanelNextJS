@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
-
+//Middleware = security guard standing before the pages.
 ////middelware function : a little checkpoint between the browser and the server:
 export async function middleware(request){
        // const response = NextResponse.next() //Continue normally; don't redirect or block this request
