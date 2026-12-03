@@ -4,7 +4,7 @@ import React from 'react'
 export default function DashboardSidebar() {
   return (
     <Sidebar collapsible='icon'  className='relative'>
-      <SidebarTrigger className={`absolute tpo-5 right-5 cursor-pointer`}>
+      <SidebarTrigger className={`absolute  top-5 right-5 cursor-pointer`}>
       </SidebarTrigger>
     </Sidebar>
   )
