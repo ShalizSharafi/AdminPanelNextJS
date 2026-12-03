@@ -15,8 +15,8 @@ export default function AppShell({children}) {
 //   },[scrolled])
 
   return (
-    <SidebarProvider>
-      <DashboardSidebar />
+    <SidebarProvider style={{'--sidebar-width' :'25vw', '--sidebar-width-icon' :'8.33vw'}}>
+      <DashboardSidebar/>
       <div>
         <DashboardHeader/>
         <main>
