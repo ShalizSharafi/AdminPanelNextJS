@@ -11,7 +11,12 @@
  --color-text-gray:#B0B8BF;
  --color-text-darkGray:#75787a;
  --color-sidebarDashboardItemsBg:#CAF8E4;
- --color-black-awesome:#495057;
+ --color-blackAwesome:#495057;
+ --color-pinkAwesome:#ef476f;
+ --color-greenAwesome:#06d6a0;
+ --color-yellowAwesome:#e9c46a;
+ --color-blueAwesome:#118ab2;
+ --color-darkAwesome:#073b4c;
  --color-searchbG:#F9FAFB;
  --font-heading:var(--font-sans);
  --font-sans:var(--font-sans);
