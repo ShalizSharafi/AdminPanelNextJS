@@ -12,7 +12,7 @@ export default function DashboardHeader({src,role,name}) {
 
 
   return (
-    <header className={`h-20 duration-400 flex items-center  *:h-full fixed top-0 border right-0 ${isMobile ? 'w-full' : ''} ${state === 'collapsed' ? 'w-[91.67vw]' :'w-3/4'}`}>
+    <header className={`h-20 duration-400 flex items-center  *:h-full fixed top-0  right-0 ${isMobile ? 'w-full' : ''} ${state === 'collapsed' ? 'w-[91.67vw]' :'w-3/4'}`}>
     <div className='flex w-2/3 px-5 lg:w-1/2 items-center justify-start'>
     <DashboardHeaderSearch isMobile={isMobile}/>
     </div>
