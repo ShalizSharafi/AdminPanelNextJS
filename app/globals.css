@@ -23,7 +23,17 @@
  --color-blueAwesome:#118ab2;
  --color-redAwesome:#e63946;
  --color-darkAwesome:#073b4c;
+ --color-homedashboardbg:#EFF8F2;
  --color-searchbG:#F9FAFB;
+ --color-colorfulLightGreen:#C7EEEC;
+ --color-colorfulYellow:#FFF3A8;
+ --color-colorfulRed:#FFDABD;
+ /* --color-colorfulPurpleBlue:#BED8F9; */
+ --color-colorful-purple-blue:#BED8F9;
+ --color-colorfulPink:#FFE6F6;
+ --color-colorfulOrange:#FCD59B;
+ --color-colorfulGreen:#C7F1AC;
+ --color-colorfulBlue:#AEDFFF;
  --font-heading:var(--font-sans);
  --font-sans:var(--font-sans);
  --color-sidebar-ring:var(--sidebar-ring);

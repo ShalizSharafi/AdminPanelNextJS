@@ -1,3 +1,4 @@
+import DashboardMainLayout from '@/components/dashboardLayout/DashboardMainLayout'
 import React from 'react'
 
 export const metadata = {
@@ -7,8 +8,8 @@ export const metadata = {
 export default function page() {
   return (
     // <h1>text admin things inner contents assemble here more like homepage and rhen we navigate with [], don't forget</h1>
-    <div className='mt-20 p-5'>
-      hi
+    <div className='mt-20 p-5 lg:p-10 bg-homedashboardbg'>
+      <DashboardMainLayout/>
     </div>
   )
 }
