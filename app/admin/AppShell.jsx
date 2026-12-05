@@ -8,7 +8,8 @@ export default function AppShell({children}) {
   
 
   return (
-    <SidebarProvider style={{'--sidebar-width' :'25vw', '--sidebar-width-icon' :'8.33vw'}}>
+
+     <SidebarProvider style={{'--sidebar-width' :'25vw', '--sidebar-width-icon' :'8.33vw'}}>
       <DashboardSidebar />
       <div className='flex-1 '>
         <DashboardHeader/>
@@ -18,5 +19,6 @@ export default function AppShell({children}) {
         {/* footer */}
       </div>
     </SidebarProvider>
+
   )
 }

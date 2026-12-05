@@ -2,7 +2,7 @@ import DashboardMainLayout from '@/components/dashboardLayout/DashboardMainLayou
 import React from 'react'
 
 export const metadata = {
-  title: 'Admin | Hourglass - Admin Dashboard',
+  title: 'Dashboard | Hourglass - Admin Dashboard',
 }
 
 export default function page() {

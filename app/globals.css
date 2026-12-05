@@ -5,35 +5,35 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
- --color-brandBlue:#02535C;
- --color-brandGreen:#088178;
- --color-lightGraySmallText:#B0B8BF;
- --color-text-gray:#B0B8BF;
- --color-text-darkGray:#75787a;
- --color-sidebarDashboardItemsBg:#CAF8E4;
- --color-blackAwesome:#495057;
- --color-pinkAwesome:#ef476f;
- --color-greenAwesome:#06d6a0;
- --color-yellowAwesome:#e9c46a;
- --color-lightpinkAwesome:#ffafcc;
- --color-orangeAwesome:#f48c06;
- --color-purpleAwesome:#9d4edd;
- --color-lightPurpleAwesome:#c8b6ff;
- --color-lightBlueAwesome:#a8dadc;
- --color-blueAwesome:#118ab2;
- --color-redAwesome:#e63946;
- --color-darkAwesome:#073b4c;
- --color-homedashboardbg:#EFF8F2;
- --color-searchbG:#F9FAFB;
- --color-colorfulLightGreen:#C7EEEC;
- --color-colorfulYellow:#FFF3A8;
- --color-colorfulRed:#FFDABD;
- /* --color-colorfulPurpleBlue:#BED8F9; */
- --color-colorful-purple-blue:#BED8F9;
- --color-colorfulPink:#FFE6F6;
- --color-colorfulOrange:#FCD59B;
- --color-colorfulGreen:#C7F1AC;
- --color-colorfulBlue:#AEDFFF;
+/* //custome */
+  --color-brandBlue: var(--brandBlue);
+  --color-brandGreen: var(--brandGreen);
+  --color-lightGraySmallText: var(--lightGraySmallText);
+  --color-text-gray: var(--text-gray);
+  --color-text-darkGray: var(--text-darkGray);
+  --color-sidebarDashboardItemsBg: var(--sidebarDashboardItemsBg);
+  --color-blackAwesome: var(--blackAwesome);
+  --color-pinkAwesome: var(--pinkAwesome);
+  --color-greenAwesome: var(--greenAwesome);
+  --color-yellowAwesome: var(--yellowAwesome);
+  --color-lightpinkAwesome: var(--lightpinkAwesome);
+  --color-orangeAwesome: var(--orangeAwesome);
+  --color-purpleAwesome: var(--purpleAwesome);
+  --color-lightPurpleAwesome: var(--lightPurpleAwesome);
+  --color-lightBlueAwesome: var(--lightBlueAwesome);
+  --color-blueAwesome: var(--blueAwesome);
+  --color-redAwesome: var(--redAwesome);
+  --color-darkAwesome: var(--darkAwesome);
+  --color-homedashboardbg: var(--homedashboardbg);
+  --color-searchbG: var(--searchbG);
+  --color-colorfulLightGreen: var(--colorfulLightGreen);
+  --color-colorfulYellow: var(--colorfulYellow);
+  --color-colorfulRed: var(--colorfulRed);
+  --color-colorful-purple-blue: var(--colorful-purple-blue);
+  --color-colorfulPink: var(--colorfulPink);
+  --color-colorfulOrange: var(--colorfulOrange);
+  --color-colorfulGreen: var(--colorfulGreen);
+  --color-colorfulBlue: var(--colorfulBlue);
  --font-heading:var(--font-sans);
  --font-sans:var(--font-sans);
  --color-sidebar-ring:var(--sidebar-ring);
@@ -151,7 +151,38 @@
  --sidebar-accent-foreground:oklch(0.205 0 0);
  --sidebar-border:oklch(0.922 0 0);
  --sidebar-ring:oklch(0.708 0 0);
+
+/* ////custome */
+  --brandBlue: #02535C;
+  --brandGreen: #088178;
+  --lightGraySmallText: #B0B8BF;
+  --text-gray: #B0B8BF;
+  --text-darkGray: #75787a;
+  --sidebarDashboardItemsBg: #CAF8E4;
+  --blackAwesome: #495057;
+  --pinkAwesome: #ef476f;
+  --greenAwesome: #06d6a0;
+  --yellowAwesome: #e9c46a;
+  --lightpinkAwesome: #ffafcc;
+  --orangeAwesome: #f48c06;
+  --purpleAwesome: #9d4edd;
+  --lightPurpleAwesome: #c8b6ff;
+  --lightBlueAwesome: #a8dadc;
+  --blueAwesome: #118ab2;
+  --redAwesome: #e63946;
+  --darkAwesome: #073b4c;
+  --homedashboardbg: #EFF8F2;
+  --searchbG: #F9FAFB;
+  --colorfulLightGreen: #C7EEEC;
+  --colorfulYellow: #FFF3A8;
+  --colorfulRed: #FFDABD;
+  --colorful-purple-blue: #BED8F9;
+  --colorfulPink: #FFE6F6;
+  --colorfulOrange: #FCD59B;
+  --colorfulGreen: #C7F1AC;
+  --colorfulBlue: #AEDFFF;
 }
+
 
 .dark {
  --background:oklch(0.145 0 0);
@@ -185,4 +216,71 @@
  --sidebar-accent-foreground:oklch(0.985 0 0);
  --sidebar-border:oklch(1 0 0 / 10%);
  --sidebar-ring:oklch(0.556 0 0);
+
+ /* custome */
+
+  --brandBlue-dark: #4FB3BC;
+  --brandGreen-dark: #42BFAF;
+  --lightGraySmallText-dark: #9AA5AE;
+  --text-gray-dark: #9AA5AE;
+  --text-darkGray-dark: #B8C0C7;
+  --sidebarDashboardItemsBg-dark: #16483F;
+
+  --blackAwesome-dark: #CED4DA;
+  --pinkAwesome-dark: #FF7096;
+  --greenAwesome-dark: #35E0B0;
+  --yellowAwesome-dark: #F4D56A;
+  --lightpinkAwesome-dark: #FF9BC8;
+  --orangeAwesome-dark: #FFAD3D;
+  --purpleAwesome-dark: #C084FC;
+  --lightPurpleAwesome-dark: #B9A1FF;
+  --lightBlueAwesome-dark: #7DD3E8;
+  --blueAwesome-dark: #42BDE8;
+  --redAwesome-dark: #FF6B6B;
+  --darkAwesome-dark: #4FA3B5;
+
+  --homedashboardbg-dark: #1c1c1c;
+  --searchbG-dark: #202426;
+
+  --colorfulLightGreen-dark: #24534F;
+  --colorfulYellow-dark: #5B5225;
+  --colorfulRed-dark: #633F32;
+  --colorful-purple-blue-dark: #304D70;
+  --colorfulPink-dark: #5C3049;
+  --colorfulOrange-dark: #654A25;
+  --colorfulGreen-dark: #31552B;
+  --colorfulBlue-dark: #28516A;
+
+  /* Activate the dark values */
+  --brandBlue: var(--brandBlue-dark);
+  --brandGreen: var(--brandGreen-dark);
+  --lightGraySmallText: var(--lightGraySmallText-dark);
+  --text-gray: var(--text-gray-dark);
+  --text-darkGray: var(--text-darkGray-dark);
+  --sidebarDashboardItemsBg: var(--sidebarDashboardItemsBg-dark);
+
+  --blackAwesome: var(--blackAwesome-dark);
+  --pinkAwesome: var(--pinkAwesome-dark);
+  --greenAwesome: var(--greenAwesome-dark);
+  --yellowAwesome: var(--yellowAwesome-dark);
+  --lightpinkAwesome: var(--lightpinkAwesome-dark);
+  --orangeAwesome: var(--orangeAwesome-dark);
+  --purpleAwesome: var(--purpleAwesome-dark);
+  --lightPurpleAwesome: var(--lightPurpleAwesome-dark);
+  --lightBlueAwesome: var(--lightBlueAwesome-dark);
+  --blueAwesome: var(--blueAwesome-dark);
+  --redAwesome: var(--redAwesome-dark);
+  --darkAwesome: var(--darkAwesome-dark);
+
+  --homedashboardbg: var(--homedashboardbg-dark);
+  --searchbG: var(--searchbG-dark);
+
+  --colorfulLightGreen: var(--colorfulLightGreen-dark);
+  --colorfulYellow: var(--colorfulYellow-dark);
+  --colorfulRed: var(--colorfulRed-dark);
+  --colorful-purple-blue: var(--colorful-purple-blue-dark);
+  --colorfulPink: var(--colorfulPink-dark);
+  --colorfulOrange: var(--colorfulOrange-dark);
+  --colorfulGreen: var(--colorfulGreen-dark);
+  --colorfulBlue: var(--colorfulBlue-dark);
 }
