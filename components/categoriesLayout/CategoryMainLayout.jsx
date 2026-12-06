@@ -1,9 +1,9 @@
 import React from 'react'
 import PagesTitle from '../utilities/PagesTitle'
-import CustomeTable from '../utilities/CustomeTable'
+import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
-import CustomeTablePageTop from '../utilities/CustomeTablePageTop'
-import CustomeTableHeader from '../utilities/CustomeTableHeader'
+import CustomeTablePageTop from '../utilities/tableUtilities/CustomeTablePageTop'
+import CustomeTableHeader from '../utilities/tableUtilities/CustomeTableHeader'
 import { Table } from '../ui/table'
 
 ///the data comes inside the layout

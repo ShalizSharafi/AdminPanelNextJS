@@ -1,6 +1,7 @@
 import React from 'react'
-import { Select, SelectContent } from '../ui/select'
-import { SelectItem, SelectTrigger, SelectValue } from '../ui/select'
+import { SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { Select } from '@/components/ui/select'
+import { SelectContent } from '@/components/ui/select'
 
 export default function CustomeFiltering() {
   return (

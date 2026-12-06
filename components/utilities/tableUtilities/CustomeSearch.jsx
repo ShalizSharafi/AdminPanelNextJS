@@ -1,7 +1,7 @@
 import React from 'react'
-import { InputGroup } from '../ui/input-group'
-import { InputGroupAddon } from '../ui/input-group'
-import { InputGroupInput } from '../ui/input-group'
+import { InputGroup } from '@/components/ui/input-group'
+import { InputGroupAddon } from '@/components/ui/input-group'
+import { InputGroupInput } from '@/components/ui/input-group'
 import { Search } from 'lucide-react'
 
 export default function CustomeSearch() {
