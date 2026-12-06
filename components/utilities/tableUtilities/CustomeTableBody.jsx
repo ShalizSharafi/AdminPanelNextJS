@@ -1,20 +1,29 @@
 import React from 'react'
 import { TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { Checkbox } from '@/components/ui/checkbox'
+import { flexRender } from '@tanstack/react-table'
 
-export default function CustomeTableBody({id,img,name,date,action,cellContent}) {
+export default function CustomeTableBody({table}) {
+  const rows = table.getRowModel().rows
   return (
     <TableBody>
-       <TableRow>
-              <TableCell>
+       {rows.map((r)=>{
+        const innerCells = r.getVisibleCells()
+        return(
+          <TableRow className={`h-10 hover:bg-muted/75 duration-400`}  key={r.id}>
+            <TableCell>
                      <Checkbox/>
-              </TableCell>
-              <TableCell>{cellContent === id && '#'+id }</TableCell>
-              <TableCell>{img}</TableCell>
-              <TableCell>{name}</TableCell>
-              <TableCell>{date}</TableCell>
-              <TableCell>{action}</TableCell>
-       </TableRow>
+      </TableCell>
+            {innerCells.map((i)=>{
+              return(
+                <TableCell className={`text-blackAwesome`} key={i.id}>
+                    {flexRender(i.column.columnDef.cell, i.getContext())}
+                </TableCell>
+              )
+            })}
+          </TableRow>
+        )
+       })}
     </TableBody>
   )
 }

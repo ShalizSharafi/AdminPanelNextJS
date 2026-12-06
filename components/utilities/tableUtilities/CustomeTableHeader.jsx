@@ -3,22 +3,33 @@ import { TableHead } from '@/components/ui/table'
 import { TableHeader } from '@/components/ui/table'
 import { TableRow } from '@/components/ui/table'
 import { Checkbox } from '@/components/ui/checkbox'
+import { flexRender } from '@tanstack/react-table'
 
-export default function CustomeTableHeader({TableColumns}) {
+export default function CustomeTableHeader({table,bgcolor}) {
+       const columns = table.getHeaderGroups()
   return (
-    <TableHeader className={`bg-[#F9FAFB] hover:bg-none`}>
-       <TableRow >
+    <TableHeader className={`${bgcolor}`}>
+       {columns.map((val)=>{
+              const innerHeads = val.headers
+              return(
+              <TableRow  key={val.id}>
               <TableHead>
                      <Checkbox/>
               </TableHead>
-              {TableColumns.map((t)=>{
+
+
+              {innerHeads.map((i)=>{
                      return(
-                            <>
-                            <TableHead>{t}</TableHead>
-                            </>
+                            <TableHead className={`text-white`} key={i.id}>{flexRender(
+  i.column.columnDef.header,
+  i.getContext()
+)}</TableHead>
                      )
               })}
+              
        </TableRow>
+              )
+       })}
   </TableHeader>
   )
 }

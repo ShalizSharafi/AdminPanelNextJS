@@ -8,7 +8,7 @@ import SidebarCustomeTrigger from './SidebarCustomeTrigger'
 export default function DashboardSidebar() {
   const {state,isMobile} = useSidebar()
   return (
-    <Sidebar collapsible='icon' className={` border-none ${isMobile ? 'relative' : 'fixed top-0 left-0 h-full'}`}>
+    <Sidebar collapsible='icon' className={`z-1001 border-none ${isMobile ? 'relative z-1001' : 'fixed top-0 left-0 h-full'}`}>
       <SidebarCustomeTrigger/>
       <SidebarLogo state={state}/>
       <SidebarMain/>

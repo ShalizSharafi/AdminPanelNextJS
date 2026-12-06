@@ -12,7 +12,7 @@ export default function DashboardHeader({src,role,name}) {
   const {state,isMobile} = useSidebar()
 
   return (
-    <header className={`h-20 bg-sidebar duration-400 flex items-center  *:h-full fixed top-0  right-0 ${isMobile ? 'w-full' : 'z-1000'} ${state === 'collapsed' ? 'w-[91.67vw]' :'w-3/4'}`}>
+    <header className={`h-20 bg-sidebar duration-400 flex items-center  *:h-full fixed top-0  right-0 ${isMobile ? 'w-full z-900' : 'z-1000'} ${state === 'collapsed' ? 'w-[91.67vw]' :'w-3/4'}`}>
     <div className='hidden lg:flex px-5 lg:w-1/2 items-center justify-start'>
     <DashboardHeaderSearch isMobile={isMobile}/>
     </div>
