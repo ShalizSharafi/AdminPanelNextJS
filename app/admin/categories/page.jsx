@@ -1,11 +1,21 @@
+import React, { Suspense } from 'react'
+import { createClient } from '@/lib/supabaseServer'
 import CategoryMainLayout from '@/components/categoriesLayout/CategoryMainLayout'
-import React from 'react'
+import { connection } from 'next/server'
+
+async function Categories() {
+         await connection()
+ const supabase = await createClient()
+ const {data, error} = await supabase.from('categories').select('*').order('name')
+ if(error) throw new Error (error.message)
+       return <CategoryMainLayout categories={data}/>
+}
 
 export default function page() {
   return (
-       <div className='mt-20 p-5 lg:p-10 bg-white'>
-              <CategoryMainLayout/>
-       </div>
-    
+    <Suspense fallback={<p>loading....</p>}>
+       <Categories/>
+    </Suspense>
   )
+
 }

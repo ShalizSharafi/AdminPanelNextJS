@@ -1,11 +1,18 @@
 import React from 'react'
 
-export default function CategoryMainLayout() {
-  return (
+///the data comes inside the layout
+export default function CategoryMainLayout({categories}) {
+  return(
     <div>
-      {/* we render other category components here. 
-      this component would be csr */}
-      
+      {categories.map((val)=>{
+        return(
+          <div key={val.id}>{val.name}</div>
+        )
+      })}
     </div>
   )
 }
+
+
+
+
