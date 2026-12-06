@@ -8,7 +8,11 @@ async function Categories() {
  const supabase = await createClient()
  const {data, error} = await supabase.from('categories').select('*').order('name')
  if(error) throw new Error (error.message)
-       return <CategoryMainLayout categories={data}/>
+       return (
+      <div className='mt-20 w-full flex flex-wrap p-5 *:border *:border-black'>
+        <CategoryMainLayout categories={data}/>
+      </div>
+      )
 }
 
 export default function page() {

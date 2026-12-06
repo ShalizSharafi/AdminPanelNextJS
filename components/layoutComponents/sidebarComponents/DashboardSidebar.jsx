@@ -6,9 +6,9 @@ import SidebarMain from './SidebarMain'
 import SidebarCustomeTrigger from './SidebarCustomeTrigger'
 
 export default function DashboardSidebar() {
-  const {state} = useSidebar()
+  const {state,isMobile} = useSidebar()
   return (
-    <Sidebar collapsible='icon' className='relative border-none'>
+    <Sidebar collapsible='icon' className={` border-none ${isMobile ? 'relative' : 'fixed top-0 left-0 h-full'}`}>
       <SidebarCustomeTrigger/>
       <SidebarLogo state={state}/>
       <SidebarMain/>

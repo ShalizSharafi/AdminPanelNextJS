@@ -1,0 +1,16 @@
+import React from 'react'
+import { InputGroup } from '../ui/input-group'
+import { InputGroupAddon } from '../ui/input-group'
+import { InputGroupInput } from '../ui/input-group'
+import { Search } from 'lucide-react'
+
+export default function CustomeSearch() {
+  return (
+    <InputGroup className={`w-1/2 h-10 text-blackAwesome placeholder:text-blackAwesome rounded-3xl bg-searchbG outline-none has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:ring-0`}>
+    <InputGroupAddon>
+    <Search/>
+    </InputGroupAddon>
+    <InputGroupInput placeholder='Search...'/>
+    </InputGroup>
+  )
+}

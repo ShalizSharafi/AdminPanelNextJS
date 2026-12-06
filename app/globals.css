@@ -34,6 +34,7 @@
   --color-colorfulOrange: var(--colorfulOrange);
   --color-colorfulGreen: var(--colorfulGreen);
   --color-colorfulBlue: var(--colorfulBlue);
+  --color-tableHaed:var(--tableHaed)
  --font-heading:var(--font-sans);
  --font-sans:var(--font-sans);
  --color-sidebar-ring:var(--sidebar-ring);
@@ -181,6 +182,7 @@
   --colorfulOrange: #FCD59B;
   --colorfulGreen: #C7F1AC;
   --colorfulBlue: #AEDFFF;
+  --color-tableHaed:#F9FAFB;
 }
 
 
