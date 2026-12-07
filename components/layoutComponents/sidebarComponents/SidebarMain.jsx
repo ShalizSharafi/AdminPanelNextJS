@@ -2,11 +2,13 @@ import { SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMe
 import React from 'react'
 import {LayoutDashboard,ChartNoAxesCombined,Tags,Users,ShoppingCart,Package,Icon} from 'lucide-react'
 import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 
 export default function SidebarMain() {
        const items = ['Manage Dashboard', 'Manage Users', 'Manage Orders', 'Manage Categories','Manage Products','Manage Reports']
        const lables =['Dashboard','Users','Orders','Categories','Products','Reports']
        const colors = ['text-brandGreen','text-pinkAwesome','text-blackAwesome','text-yellowAwesome','text-blueAwesome','text-greenAwesome']
+       const routes = [ '/admin','/admin/users','/admin/orders','/admin/categories','/admin/products','/admin/reports']
   return (
     <SidebarContent>
       <SidebarGroup>
@@ -19,11 +21,13 @@ export default function SidebarMain() {
                             <SidebarMenuItem className={`bg-inherit w-full flex  items-center gap-2.5 cursor-pointer duration-400 `}>
                             <SidebarMenuButton className={`flex justify-between  font-normal text-[14px] lg:text-[16px]  ${Icon === LayoutDashboard ? ' hover:text-brandGreen' : 'hover:text-black-awesome '}`    
                      }>
+                            <Link href={routes[i]} className='w-full justify-between items-center flex'>
                             <div className='flex gap-2.5 items-center justify-start'>
                                    <Icon className={`w-5 h-5 flex items-center justify-center group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6 `}/>
                             <span className={`${colors[i]} group-data-[collapsible=icon]:hidden`}>{items[i]}</span>
                             </div>
                             <ArrowRight/>
+                            </Link>
                             </SidebarMenuButton>
                      </SidebarMenuItem>
                      </SidebarMenu>
