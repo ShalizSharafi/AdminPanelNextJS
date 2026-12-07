@@ -1,14 +1,17 @@
-
+'use client'
 import React from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-export default function CustomeTablePagination({bgcolor}) {
+export default function CustomeTablePagination({bgcolor,table}) {
+
   return (
     <div className='w-full flex items-center justify-between mt-6'>
 
       <Button 
         variant='outline'
+        onClick={()=>table.previousPage()}
+        disabled={!table.getCanPreviousPage()}
         className={`border-blackAwesome/20 cursor-pointer text-white ${bgcolor}`}
       >
         <ChevronLeft />
@@ -50,6 +53,8 @@ export default function CustomeTablePagination({bgcolor}) {
 
       <Button
         variant='outline'
+        onClick={()=>table.nextPage()}
+        disabled={!table.getCanNextPage()}
         className={`border-blackAwesome/20 cursor-pointer text-white ${bgcolor}`}
       >
         Next

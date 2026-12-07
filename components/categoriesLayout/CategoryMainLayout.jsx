@@ -3,7 +3,7 @@ import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
 import CustomeTablePageTop from '../utilities/tableUtilities/CustomeTablePageTop'
-import CustomeTablePagination from '../utilities/tableUtilities/CustomeTablePagination'
+
 
 
 ///the data comes inside the layout
@@ -31,7 +31,6 @@ export default function CategoryMainLayout({categories}) {
     <PagesTitle topic='Categories'/>
     <CustomeTablePageTop/>
     <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen'/>
-    <CustomeTablePagination bgcolor='bg-brandGreen'/>
     </div>
 
   )
