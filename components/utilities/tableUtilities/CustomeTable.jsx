@@ -28,7 +28,7 @@ export default function CustomeTable({columns,data,bgcolor}) {
       <CustomeTableHeader bgcolor={bgcolor} table={table} />
       <CustomeTableBody table={table} />
     </Table>
-   <CustomeTablePagination table={table} />
+   <CustomeTablePagination bgcolor='bg-brandGreen' table={table} />
    </>
   )
 }

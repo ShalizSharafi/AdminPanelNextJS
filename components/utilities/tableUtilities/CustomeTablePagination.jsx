@@ -4,7 +4,10 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function CustomeTablePagination({bgcolor,table}) {
-
+       const pageCount = table.getPageCount()
+       const pages = Array.from({length:pageCount},(_,index)=>index+1)
+       const currentPage = table.getState().pagination.pageIndex
+       
   return (
     <div className='w-full flex items-center justify-between mt-6'>
 
@@ -19,36 +22,13 @@ export default function CustomeTablePagination({bgcolor,table}) {
       </Button>
 
       <div className='flex items-center gap-2'>
-
-        <Button
-          className={`text-white cursor-pointer hover:bg-brandgreen ${bgcolor}`}
-        >
-          1
-        </Button>
-
-        <Button
-          variant='outline'
-          className='border-blackAwesome/20 cursor-pointer text-blackAwesome'
-        >
-          2
-        </Button>
-
-        <Button
-          variant='outline'
-          className='border-blackAwesome/20 cursor-pointer text-blackAwesome'
-        >
-          3
-        </Button>
-
-        <span className='px-1 text-blackAwesome'>...</span>
-
-        <Button
-          variant='outline'
-          className='border-blackAwesome/20 cursor-pointer text-blackAwesome'
-        >
-          10
-        </Button>
-
+       {pages.map((p)=>{
+              return(
+                     <Button onClick={()=>table.setPageIndex(p-1)} key={p} className={` cursor-pointer hover:bg-brandgreen  ${currentPage === p-1 ? `text-white bg-blackAwesome/50 ` :`${bgcolor} text-white`}`}>
+                            {p}
+                     </Button>
+              )
+       })}
       </div>
 
       <Button

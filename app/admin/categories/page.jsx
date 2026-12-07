@@ -10,7 +10,7 @@ async function Categories() {
  if(error) throw new Error (error.message)
        return (
       <div className='mt-20 w-full bg-homedashboardbg flex flex-wrap p-5 '>
-        <CategoryMainLayout categories={data}/>
+        <CategoryMainLayout textColor='text-brandGreen' categories={data}/>
       </div>
       )
 }
