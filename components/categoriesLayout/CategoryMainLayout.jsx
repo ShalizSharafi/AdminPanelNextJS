@@ -6,7 +6,7 @@ import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
 
 ///the data comes inside the layout
-export default function CategoryMainLayout({categories,textColor}) {
+export default function CategoryMainLayout({categories}) {
   const tableHeadColumns = [
   {
     accessorKey: 'id',
@@ -27,7 +27,7 @@ export default function CategoryMainLayout({categories,textColor}) {
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
-    <PagesTitle textColor={textColor} topic='Categories'/>
+    <PagesTitle textColor='text-brandGreen' topic='Categories'/>
     <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen' topic='categories'/>
     </div>
 
