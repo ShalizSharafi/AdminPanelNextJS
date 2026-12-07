@@ -11,7 +11,7 @@ export default function AppShell({children}) {
 
      <SidebarProvider style={{'--sidebar-width' :'25vw', '--sidebar-width-icon' :'8.33vw'}}>
       <DashboardSidebar />
-      <div className='flex-1 '>
+      <div className='flex-1  min-w-0'>
         <DashboardHeader/>
         <main>
           {children}

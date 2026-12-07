@@ -2,9 +2,6 @@ import React from 'react'
 import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
-
-
-
 ///the data comes inside the layout
 export default function CategoryMainLayout({categories}) {
   const tableHeadColumns = [
@@ -24,11 +21,12 @@ export default function CategoryMainLayout({categories}) {
     accessorKey: 'created_at',
     header: 'Date',
   },
+  
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
     <PagesTitle textColor='text-brandGreen' topic='Categories'/>
-    <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen' strokecolor='#088178' topic='categories' borderColor='border-brandGreen'/>
+    <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen' strokecolor='#088178' topic='categories' borderColor='border-brandGreen' tableName='categories'/>
     </div>
 
   )
