@@ -28,7 +28,7 @@ export default function CategoryMainLayout({categories}) {
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
     <PagesTitle textColor='text-brandGreen' topic='Categories'/>
-    <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen' topic='categories'/>
+    <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen' strokecolor='#088178' topic='categories' borderColor='border-brandGreen'/>
     </div>
 
   )

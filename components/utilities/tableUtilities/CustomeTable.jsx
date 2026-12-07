@@ -10,7 +10,7 @@ import CustomeTablePageTop from './CustomeTablePageTop'
 import { getFilteredRowModel } from '@tanstack/react-table'
 import { getSortedRowModel } from '@tanstack/react-table'
 
-export default function CustomeTable({columns,data,bgcolor,topic,textColor}) {
+export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor}) {
   const[sorting,setSorting] = useState([])
   const [globalFilter, setGlobalFilter] = useState('')
   const table = useReactTable({
@@ -39,7 +39,7 @@ onGlobalFilterChange : setGlobalFilter,
 
   return (
    <>
-   <CustomeTablePageTop textColor={textColor} bgcolor={bgcolor} table={table} topic={topic} />
+   <CustomeTablePageTop textColor={textColor} bgcolor={bgcolor} table={table} topic={topic} borderColor={borderColor} strokecolor={strokecolor} />
     <Table>
       <CustomeTableHeader bgcolor={bgcolor} table={table} />
       <CustomeTableBody table={table} />
