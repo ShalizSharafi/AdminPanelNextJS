@@ -14,18 +14,21 @@ import { Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
+import CustomeEditDialog from './CustomeEditDialog'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
   const router = useRouter()
   const[sorting,setSorting] = useState([])
   const [globalFilter, setGlobalFilter] = useState('')
+  const [editRow,setEditRow] = useState(null)
+
   const tableColumnsAction = {
     id:'actions', //we use id instead of accessorkey since it's action is not a propeprty in category data
     header:'Actions',
     cell:({row})=>(
        <div className="flex items-center gap-2">
-      <Button className={`${borderColor} cursor-pointer hover:bg-white`} variant="outline">
+      <Button className={`${borderColor} cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
         <Pencil stroke={strokecolor}/>
       </Button>
 
@@ -79,12 +82,22 @@ onGlobalFilterChange : setGlobalFilter,
    <>
    <CustomeTablePageTop textColor={textColor} bgcolor={bgcolor} table={table} topic={topic} borderColor={borderColor} strokecolor={strokecolor} />
      
-        <Table className="min-w-[600px]">
+        <Table className="min-w-150">
       <CustomeTableHeader bgcolor={bgcolor} table={table} />
       <CustomeTableBody table={table} />
     </Table>
       
    <CustomeTablePagination bgcolor={bgcolor} table={table} />
+   
+   <CustomeEditDialog
+  row={editRow}
+  open={!!editRow}
+  onOpenChange={(open) => {
+    if (!open) {
+      setEditRow(null)
+    }
+  }}
+/>
    </>
   )
 }
