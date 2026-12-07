@@ -2,7 +2,6 @@ import React from 'react'
 import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
-import CustomeTablePageTop from '../utilities/tableUtilities/CustomeTablePageTop'
 
 
 
@@ -29,7 +28,6 @@ export default function CategoryMainLayout({categories,textColor}) {
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
     <PagesTitle textColor={textColor} topic='Categories'/>
-    <CustomeTablePageTop/>
     <CustomeTable columns={tableHeadColumns} data={categories} bgcolor='bg-brandGreen'/>
     </div>
 
