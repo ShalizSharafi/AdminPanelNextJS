@@ -1,0 +1,26 @@
+import React from 'react'
+import { createClient } from '@/lib/supabaseServer'
+import { connection } from 'next/server'
+import { Suspense } from 'react'
+import ReportsMainLayout from '@/components/reportsLayout/ReportsMainLayout'
+
+async function Reports() {
+       await connection()
+       // const supabase = await createClient()
+       // const {data,error} = await supabase.from('reports').select('*').order('name')
+       // if(error) throw new Error (error.message)
+       const reports =[]
+       return(
+             <div className='mt-20 w-full bg-homedashboardbg flex flex-wrap p-5 '>
+              <ReportsMainLayout reports={reports}/> 
+             </div>
+       )
+}
+
+export default function page() {
+  return (
+      <Suspense fallback={<p>loading....</p>}>
+         <Reports/>
+      </Suspense>
+    )
+}

@@ -10,7 +10,7 @@ export default function UsersMainLayout({users}) {
   },
   {
     accessorKey: 'name',
-    header: 'Name',
+    header: 'User Name',
   },
   {
     accessorKey: 'email',
