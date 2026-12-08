@@ -28,19 +28,19 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     header:'Actions',
     cell:({row})=>(
        <div className="flex items-center gap-2">
-      <Button className={`${borderColor} cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
+      <Button className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
         <Pencil stroke={strokecolor}/>
       </Button>
 
-      <Button onClick={async()=>{
+      <Button  onClick={async()=>{
         const {data: deletedData,error} = await supabase.from(tableName).delete().eq('id',row.original.id).select()
         if(!error){
           router.refresh()
         }
         console.log('DELETED DATA:', deletedData,)
   console.log('DELETE ERROR:', error)
-      }} className={`cursor-pointer`} variant="destructive">
-        <Trash2/>
+      }} className={`cursor-pointer bg-transparent duration-400 hover:bg-blackAwesome/20`} variant="destructive">
+        <Trash2 stroke='#2e2e2e'/>
       </Button>
     </div>
     ) 

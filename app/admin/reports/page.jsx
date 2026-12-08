@@ -11,7 +11,7 @@ async function Reports() {
        // if(error) throw new Error (error.message)
        const reports =[]
        return(
-             <div className='mt-20 w-full bg-homedashboardbg flex flex-wrap p-5 '>
+             <div className='mt-20 w-full min-h-screen bg-greenAwesome/10 flex flex-wrap p-5 '>
               <ReportsMainLayout reports={reports}/> 
              </div>
        )

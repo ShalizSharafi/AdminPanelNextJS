@@ -10,7 +10,7 @@ async function Users() {
        const {data,error} = await supabase.from('users').select('*').order('name')
        if(error) throw new Error (error.message)
        return(
-             <div className='mt-20 w-full bg-homedashboardbg flex flex-wrap p-5 '>
+             <div className='mt-20 w-full min-h-screen bg-pinkAwesome/10 flex flex-wrap p-5 '>
               <UsersMainLayout users={data}/> 
              </div>
        )

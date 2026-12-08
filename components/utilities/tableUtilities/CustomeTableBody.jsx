@@ -16,7 +16,7 @@ export default function CustomeTableBody({table}) {
       </TableCell>
             {innerCells.map((i)=>{
               return(
-                <TableCell className={`text-blackAwesome`} key={i.id}>
+                <TableCell className={`text-blackAwesome font-normal text-[15px]`} key={i.id}>
                     {flexRender(i.column.columnDef.cell, i.getContext())}
                 </TableCell>
               )

@@ -21,10 +21,10 @@ export default function SidebarMain() {
                             <SidebarMenuItem className={`bg-inherit w-full flex  items-center gap-2.5 cursor-pointer duration-400 `}>
                             <SidebarMenuButton className={`flex justify-between  font-normal text-[14px] lg:text-[16px]  ${Icon === LayoutDashboard ? ' hover:text-brandGreen' : 'hover:text-black-awesome '}`    
                      }>
-                            <Link href={routes[i]} className='w-full justify-between items-center flex'>
+                            <Link href={routes[i]} className='w-full justify-between items-center flex  '>
                             <div className='flex gap-2.5 items-center justify-start'>
                                    <Icon className={`w-5 h-5 flex items-center justify-center group-data-[collapsible=icon]:h-6 group-data-[collapsible=icon]:w-6 `}/>
-                            <span className={`${colors[i]} group-data-[collapsible=icon]:hidden`}>{items[i]}</span>
+                            <span className={`text-blackAwesome  group-data-[collapsible=icon]:hidden`}>{items[i]}</span>
                             </div>
                             <ArrowRight/>
                             </Link>

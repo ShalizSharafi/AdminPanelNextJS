@@ -10,7 +10,7 @@ async function Orders() {
        const {data,error} = await supabase.from('orders').select('*').order('total')
        if(error) throw new Error (error.message)
        return(
-             <div className='mt-20 w-full bg-homedashboardbg flex flex-wrap p-5 '>
+             <div className='mt-20 w-full min-h-screen bg-blackAwesome/10 flex flex-wrap p-5 '>
               <OrdersMainLayout orders={data}/> 
              </div>
        )
