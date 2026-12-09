@@ -1,15 +1,15 @@
 import React from 'react'
-import { createClient } from '@/lib/supabaseServer'
 import { connection } from 'next/server'
 import { Suspense } from 'react'
 import ReportsMainLayout from '@/components/reportsLayout/ReportsMainLayout'
+import { getReports } from '@/lib/API/getReports'
 
 async function Reports() {
        await connection()
        // const supabase = await createClient()
        // const {data,error} = await supabase.from('reports').select('*').order('name')
        // if(error) throw new Error (error.message)
-       const reports =[]
+       const reports = await getReports()
        return(
              <div className='mt-20 w-full min-h-screen bg-greenAwesome/10 flex flex-wrap p-5 '>
               <ReportsMainLayout reports={reports}/> 

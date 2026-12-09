@@ -48,10 +48,11 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
   }
 
    const formattedColumns = columns.map((c)=>{
-  if(c.accessorkey === 'created_at'){
+    console.log('COLUMN:', c)
+  if(c.accessorKey === 'created_at'){
     return{
       ...c,
-      cell: (row) => formatDate(row.original.created_at)
+      cell: ({row}) =>  formatDate(row.original.created_at),      
     }
   }
   return c
