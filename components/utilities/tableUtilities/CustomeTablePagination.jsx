@@ -8,6 +8,7 @@ export default function CustomeTablePagination({bgcolor,table}) {
        const pages = Array.from({length:pageCount},(_,index)=>index+1)
        const currentPage = table.getState().pagination.pageIndex
        
+  
   return (
     <div className='w-full flex items-center justify-between mt-6'>
 
@@ -29,6 +30,7 @@ export default function CustomeTablePagination({bgcolor,table}) {
                      </Button>
               )
        })}
+       
       </div>
 
       <Button
