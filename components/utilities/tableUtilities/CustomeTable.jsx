@@ -14,7 +14,6 @@ import { Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
-import CustomeEditDialog from './CustomeEditDialog'
 import { formatDate } from '@/lib/utilsFunctions/formatDate'
 import Link from 'next/link'
 
@@ -23,16 +22,22 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
   const router = useRouter()
   const[sorting,setSorting] = useState([])
   const [globalFilter, setGlobalFilter] = useState('')
-  const [editRow,setEditRow] = useState(null)
 
   const tableColumnsAction = {
     id:'actions', //we use id instead of accessorkey since it's action is not a propeprty in category data
     header:'Actions',
     cell:({row})=>(
        <div className="flex items-center gap-2">
-      <Button className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
+      { ['products','users'].includes(tableName) &&<Button className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
+         <Link
+      href={
+        tableName === 'products'
+          ? `/admin/products/${row.original.id}/edit`
+          : `/admin/users/${row.original.id}/edit`
+      }
+    ></Link>
         <Pencil stroke={strokecolor}/>
-      </Button>
+      </Button>}
 
       <Button  onClick={async()=>{
         const {data: deletedData,error} = await supabase.from(tableName).delete().eq('id',row.original.id).select()
@@ -84,6 +89,8 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     }
   }
 
+  
+
   return c
  })
   
@@ -133,15 +140,7 @@ onGlobalFilterChange : setGlobalFilter,
       
    <CustomeTablePagination bgcolor={bgcolor} table={table} />
    
-   <CustomeEditDialog
-  row={editRow}
-  open={!!editRow}
-  onOpenChange={(open) => {
-    if (!open) {
-      setEditRow(null)
-    }
-  }}
-/>
+ 
    </>
   )
 }
