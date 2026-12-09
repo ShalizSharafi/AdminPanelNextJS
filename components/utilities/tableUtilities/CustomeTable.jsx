@@ -28,15 +28,19 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     header:'Actions',
     cell:({row})=>(
        <div className="flex items-center gap-2">
-      { ['products','users'].includes(tableName) &&<Button className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`} variant="outline" onClick={()=>setEditRow(row)}>
+      { ['products','users'].includes(tableName) &&<Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+    variant="outline"
+    asChild >
          <Link
       href={
         tableName === 'products'
           ? `/admin/products/${row.original.id}/edit`
           : `/admin/users/${row.original.id}/edit`
       }
-    ></Link>
-        <Pencil stroke={strokecolor}/>
+    >
+      <Pencil stroke={strokecolor}/>
+    </Link>
+        
       </Button>}
 
       <Button  onClick={async()=>{
@@ -140,7 +144,6 @@ onGlobalFilterChange : setGlobalFilter,
       
    <CustomeTablePagination bgcolor={bgcolor} table={table} />
    
- 
    </>
   )
 }
