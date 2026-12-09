@@ -8,18 +8,20 @@ export default function UsersMainLayout({users}) {
     accessorKey: 'id',
     header: 'ID',
   },
+   {
+    accessorKey: 'gender',
+    header: 'Gender',
+  },
   {
     accessorKey: 'name',
     header: 'User Name',
   },
+  
   {
     accessorKey: 'email',
     header: 'Email',
   },
-  {
-    accessorKey: 'gender',
-    header: 'Gender',
-  },
+ 
   {
     accessorKey: 'phone',
     header: 'Phone',

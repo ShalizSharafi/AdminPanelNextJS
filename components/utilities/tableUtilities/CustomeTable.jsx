@@ -68,6 +68,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       )
     }
   }
+
   return c
  })
   
