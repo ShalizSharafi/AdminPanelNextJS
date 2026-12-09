@@ -55,6 +55,19 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       cell: ({row}) =>  formatDate(row.original.created_at),      
     }
   }
+
+  if(c.accessorKey === 'image'){
+    return{
+      ...c,
+      cell:({row})=>(
+        <img
+          src={row.original.image}
+          alt={row.original.name}
+          className="w-10 h-10 rounded-lg object-cover"
+        />
+      )
+    }
+  }
   return c
  })
   
