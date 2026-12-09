@@ -9,7 +9,7 @@ import DynamicEditUpload from './DynamicEditUpload'
 import DynamicEditSave from './DynamicEditSave'
 import { CardContent } from '@/components/ui/card'
 
-export default function DynamicBasicInformation({brand}) {
+export default function DynamicBasicInformation({brand,category}) {
   return (
         <Card className="rounded-2xl shadow-none">
               {/* header */}
@@ -20,7 +20,7 @@ export default function DynamicBasicInformation({brand}) {
           <CardContent>
             <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
               <DynamicEditInputs/>
-              <DynamicOptionalEditInputs brand={brand}/>
+              <DynamicOptionalEditInputs category={category} brand={brand}/>
               <DynamicEditTextArea/>
             </div>
           </CardContent>

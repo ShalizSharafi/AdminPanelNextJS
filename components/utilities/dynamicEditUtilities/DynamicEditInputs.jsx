@@ -1,5 +1,6 @@
 import React from 'react'
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 
 const floatingLabel =
   "absolute -top-2 left-5 z-10 bg-background px-1 text-xs text-primary";
@@ -14,7 +15,7 @@ export default function DynamicEditInputs() {
                 <Label htmlFor="name" className={floatingLabel}>
                  {val}
                 </Label>
-                <Input id='name' placeholder="Product Name" className={pillField} />
+                <Input id={val} placeholder="Product Name" className={pillField} />
        </div>
              </div>
        )
