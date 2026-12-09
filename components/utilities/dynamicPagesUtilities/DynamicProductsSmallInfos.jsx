@@ -9,7 +9,7 @@ export default function DynamicProductsSmallInfos({category,brandname}) {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">brand</p>
-                  <p className="text-sm font-medium">{brandname}</p>
+                 {brandname ? (<p className="text-sm font-medium">{brandname}</p>) : ('not mentioned')}
                 </div>
               </div>
   )

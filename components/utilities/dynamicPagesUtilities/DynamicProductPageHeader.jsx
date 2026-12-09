@@ -1,9 +1,11 @@
 import React from 'react'
+import BackBtn from '../BackBtn'
 
-export default function DynamicProductPageHeader() {
+export default function DynamicProductPageHeader({href}) {
   return (
-    <div className="flex w-full p-5">
-      <div className="flex items-center justify-between">
+    <div className="flex w-full py-5">
+      <div className="flex gap-2.5 items-center ">
+        <BackBtn href={href}/>
         <h1 className="text-2xl font-semibold text-blackAwesome">Product Details</h1>
       </div>
       </div>

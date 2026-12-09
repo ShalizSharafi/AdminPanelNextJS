@@ -6,7 +6,7 @@ export default function ProductDetailsImage({src}) {
               <img
                 src={src}
                 alt="Product"
-                className="h-32 w-32 lg:h-48 lg:w-48 rounded-lg border object-cover"
+                className="h-32 w-32 lg:h-48 lg:w-48 rounded-lg  object-cover"
               />
             </figure>
   )
