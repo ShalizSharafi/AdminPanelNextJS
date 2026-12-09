@@ -16,6 +16,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import { formatDate } from '@/lib/utilsFunctions/formatDate'
 import Link from 'next/link'
+import { Eye } from 'lucide-react'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
@@ -28,7 +29,29 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     header:'Actions',
     cell:({row})=>(
        <div className="flex items-center gap-2">
-      { ['products','users'].includes(tableName) &&<Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+        {/* view */}
+         {['orders', 'categories','users'].includes(tableName) && (
+        <Button
+          className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+          variant="outline"
+          asChild
+        >
+          <Link
+            href={
+        tableName === 'users'
+    ? `/admin/users/${row.original.id}`
+    : tableName === 'orders'
+      ? `/admin/orders/${row.original.id}`
+      : `/admin/categories/${row.original.id}`
+}
+          >
+            <Eye stroke={strokecolor} />
+          </Link>
+        </Button>
+      )}
+
+      {/* edit */}
+      { ['products'].includes(tableName) &&<Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
     variant="outline"
     asChild >
          <Link
@@ -42,6 +65,8 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     </Link>
         
       </Button>}
+
+      {/* delete */}
 
       <Button  onClick={async()=>{
         const {data: deletedData,error} = await supabase.from(tableName).delete().eq('id',row.original.id).select()
