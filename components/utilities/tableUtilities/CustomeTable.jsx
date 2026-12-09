@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import CustomeEditDialog from './CustomeEditDialog'
+import { formatDate } from '@/lib/utilsFunctions/formatDate'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
@@ -46,10 +47,22 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     ) 
   }
 
+   const formattedColumns = columns.map((c)=>{
+  if(c.accessorkey === 'created_at'){
+    return{
+      ...c,
+      cell: (row) => formatDate(row.original.created_at)
+    }
+  }
+  return c
+ })
+  
+
  const tableColumns = [
-  ...columns,
+  ...formattedColumns,
   tableColumnsAction,
  ]
+
 
 
   const table = useReactTable({
@@ -76,7 +89,8 @@ onGlobalFilterChange : setGlobalFilter,
 
   })//So now TanStack has the table information inside table.
 
-  
+
+ 
   
   return (
    <>
