@@ -1,0 +1,21 @@
+import React from 'react'
+import { ImagePlus } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+
+export default function AminPhotoUpload() {
+  return (
+    <label
+                    htmlFor="user-photo"
+                    className="flex min-h-72 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-6 text-center hover:bg-muted/50"
+                  >
+                    <ImagePlus className="h-10 w-10" />
+                    <p className="font-medium">User Photo</p>
+                    <p className="text-xs text-muted-foreground">
+                      Allowed *.jpeg, *.jpg, *.png, *.gif
+                      <br />
+                      Max size of 3.1 MB
+                    </p>
+                    <Input id="user-photo" type="file" className="hidden" />
+                  </label>
+  )
+}

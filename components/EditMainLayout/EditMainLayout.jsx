@@ -4,7 +4,7 @@ import DynamicBasicInformation from '../utilities/dynamicEditUtilities/DynamicBa
 
 export default function EditMainLayout({brand}) {
   return (
-    <div className='flex flex-col gap-6 p-6'>
+    <div className='w-full rounded-2xl bg-white p-5'>
       <DynamicPageHeader headertitle='Edit Product' href='/'/>
       <DynamicBasicInformation brand={brand}/>
     </div>
