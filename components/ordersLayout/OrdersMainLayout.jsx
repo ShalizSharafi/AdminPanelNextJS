@@ -18,18 +18,21 @@ export default function OrdersMainLayout({orders}) {
     header: 'Total',
   },
   {
+    accessorKey: 'number',
+    header: 'Items',
+  },
+  {
+    accessorKey: 'totalnumber',
+    header: 'Total Quantity',
+  },
+  {
     accessorKey: 'status',
     header: 'Status',
   },
   {
-    accessorKey: 'paymentstatus',
-    header: 'Payment Status',
-  },
-  {
-    accessorKey: 'created_at',
+    accessorKey: 'date',
     header: 'Date',
   },
-  
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>

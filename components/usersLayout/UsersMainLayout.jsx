@@ -3,7 +3,7 @@ import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
 export default function UsersMainLayout({users}) {
-        const tableHeadColumns = [
+      const tableHeadColumns = [
   {
     accessorKey: 'id',
     header: 'ID',
@@ -17,14 +17,25 @@ export default function UsersMainLayout({users}) {
     header: 'Email',
   },
   {
-    accessorKey: 'role',
-    header: 'Role',
+    accessorKey: 'gender',
+    header: 'Gender',
+  },
+  {
+    accessorKey: 'phone',
+    header: 'Phone',
+  },
+  {
+    accessorKey: 'city',
+    header: 'City',
+  },
+  {
+    accessorKey: 'country',
+    header: 'Country',
   },
   {
     accessorKey: 'created_at',
     header: 'Date Joined',
   },
-  
 ]
   
   return(

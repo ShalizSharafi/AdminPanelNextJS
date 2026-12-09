@@ -10,18 +10,17 @@ export default function CategoryMainLayout({categories}) {
     header: 'ID',
   },
   {
-    accessorKey: 'image',
-    header: 'Icon/Image',
-  },
-  {
     accessorKey: 'name',
     header: 'Category Name',
+  },
+  {
+    accessorKey: 'relavantproducts',
+    header: 'Related Products',
   },
   {
     accessorKey: 'created_at',
     header: 'Date',
   },
-  
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>

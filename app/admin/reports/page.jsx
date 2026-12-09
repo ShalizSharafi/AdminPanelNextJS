@@ -10,6 +10,7 @@ async function Reports() {
        // const {data,error} = await supabase.from('reports').select('*').order('name')
        // if(error) throw new Error (error.message)
        const reports = await getReports()
+       console.log('REPORTS:', reports)
        return(
              <div className='mt-20 w-full min-h-screen bg-greenAwesome/10 flex flex-wrap p-5 '>
               <ReportsMainLayout reports={reports}/> 

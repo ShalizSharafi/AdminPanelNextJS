@@ -4,7 +4,7 @@ import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 
 ///the data comes inside the layout
 export default function ProductsMainLayout({products}) {
-  const tableHeadColumns = [
+ const tableHeadColumns = [
   {
     accessorKey: 'id',
     header: 'ID',
@@ -18,7 +18,7 @@ export default function ProductsMainLayout({products}) {
     header: 'Product Name',
   },
   {
-    accessorKey: 'category',
+    accessorKey: 'category_id',
     header: 'Category',
   },
   {
@@ -30,10 +30,17 @@ export default function ProductsMainLayout({products}) {
     header: 'Stock',
   },
   {
+    accessorKey: 'rating',
+    header: 'Rating',
+  },
+  {
+    accessorKey: 'brand',
+    header: 'Brand',
+  },
+  {
     accessorKey: 'created_at',
     header: 'Date',
   },
-  
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
