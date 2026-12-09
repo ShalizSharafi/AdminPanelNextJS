@@ -1,10 +1,12 @@
 import React from 'react'
-import PagesTitle from '../utilities/PagesTitle'
+import DynamicProductPageHeader from '../utilities/dynamicPagesUtilities/DynamicProductPageHeader'
+import DynamicProductsBasicInfo from '../utilities/dynamicPagesUtilities/DynamicProductsBasicInfo'
 
 export default function DynamicProductsMainLayout() {
   return (
     <div className='w-full rounded-2xl bg-white p-5'>
-      <PagesTitle topic='Product Detail' textColor='text-blackAwesome'/>
+      <DynamicProductPageHeader/>
+      <DynamicProductsBasicInfo src={} category={} productname={} shortdesc={} brandname={}/>
     </div>
   )
 }

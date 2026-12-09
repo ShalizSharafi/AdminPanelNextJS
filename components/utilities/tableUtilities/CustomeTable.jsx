@@ -16,6 +16,7 @@ import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
 import CustomeEditDialog from './CustomeEditDialog'
 import { formatDate } from '@/lib/utilsFunctions/formatDate'
+import Link from 'next/link'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
@@ -65,6 +66,20 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
           alt={row.original.name}
           className="w-10 h-10 rounded-lg object-cover"
         />
+      )
+    }
+  }
+
+  if(c.accessorKey === 'name' && topic === 'products'){
+    return{
+      ...c,
+      cell : ({row})=>(
+         <Link
+        href={`/admin/products/${row.original.id}`}
+        className="hover:underline"
+      >
+        {row.original.name}
+      </Link>
       )
     }
   }
