@@ -10,6 +10,14 @@ import DynamicUserColorfulCards from './DynamicUserColorfulCards'
 import CustomeTable from '../tableUtilities/CustomeTable'
 
 export default function DynamicUserBase({orderCount,orders,user}) {
+  const tableHeadColumns = [
+  { accessorKey: 'id', header: 'Order ID' },
+  { accessorKey: 'total', header: 'Total' },
+  { accessorKey: 'number', header: 'Number of Products' },
+  { accessorKey: 'totalnumber', header: 'Total Items' },
+  { accessorKey: 'date', header: 'Date' },
+  { accessorKey: 'status', header: 'Status' },
+]
   return (
     <>
     <Card>
@@ -43,8 +51,8 @@ export default function DynamicUserBase({orderCount,orders,user}) {
           <CardTitle>User's Order History Details</CardTitle>
         </CardHeader>
         <Separator />
-         <div className='flex w-full p-5'>
-        {/* <CustomeTable columns={tableHeadColumns} data={orders} bgcolor='#D0DFC5' strokecolor='#D0DFC5' topic='orders' borderColor='border-[#D0DFC5]' tableName='orders'/> */}
+         <div className='flex  flex-wrap w-full p-5'>
+        <CustomeTable columns={tableHeadColumns} data={orders} bgcolor='bg-[#f49cbb]' strokecolor='#f49cbb' topic="user's order statistics" borderColor='border-[#f49cbb]' tableName='orders'/>
          </div>
         </Card>
     </>
