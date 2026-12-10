@@ -22,6 +22,7 @@ const orderItemsSubTotal = orderItems.map((item)=>({
   ...item,
   subtotal: item.price * item.quantity
 }))
+console.log('ORDER ITEM:', orderItems[0])
   return (
     <>
     <Card>

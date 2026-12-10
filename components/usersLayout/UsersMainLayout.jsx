@@ -34,10 +34,7 @@ export default function UsersMainLayout({users}) {
     accessorKey: 'country',
     header: 'Country',
   },
-  {
-    accessorKey: 'created_at',
-    header: 'Date Joined',
-  },
+  
 ]
   
   return(

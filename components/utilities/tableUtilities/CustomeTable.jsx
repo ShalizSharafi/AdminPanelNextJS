@@ -17,6 +17,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Eye } from 'lucide-react'
 import { formatDate } from '@/lib/utilsFunctions/formatDate'
+import { Separator } from '@/components/ui/separator'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
@@ -30,7 +31,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     cell:({row})=>(
        <div className="flex items-center gap-2">
         {/* view */}
-         {['orders', 'categories','users'].includes(tableName) && (
+         {['orders', 'categories','users','reports'].includes(tableName) && (
         <Button
           className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
           variant="outline"
@@ -38,11 +39,15 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
         >
           <Link
             href={
-        tableName === 'users'
+  tableName === 'users'
     ? `/admin/users/${row.original.id}`
     : tableName === 'orders'
       ? `/admin/orders/${row.original.id}`
-      : `/admin/categories/${row.original.id}`
+      : tableName === 'categories'
+        ? `/admin/categories/${row.original.id}`
+        : tableName === 'reports'
+          ? `/admin/reports/top-products`
+          : '#'
 }
           >
             <Eye stroke={strokecolor} />
@@ -51,7 +56,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       )}
 
       {/* edit */}
-      { ['products'].includes(tableName) &&<Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+      { ['products','reports'].includes(tableName) && <Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
     variant="outline"
     asChild >
          <Link
@@ -68,7 +73,8 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
 
       {/* delete */}
 
-      <Button  onClick={async()=>{
+     {(tableName !== 'reports') && (
+       <Button  onClick={async()=>{
         const {data: deletedData,error} = await supabase.from(tableName).delete().eq('id',row.original.id).select()
         if(!error){
           router.refresh()
@@ -78,6 +84,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       }} className={`cursor-pointer bg-transparent duration-400 hover:bg-blackAwesome/20`} variant="destructive">
         <Trash2 stroke='#2e2e2e'/>
       </Button>
+     )}
     </div>
     ) 
   }
@@ -159,7 +166,39 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     )
   }
 }
+
+ if (c.accessorKey === 'title' && tableName === "orders") {
+  return {
+    ...c,
+    cell: ({ row }) => (
+      <Link
+        href={`/admin/products/${row.original.product_id}`}
+        className="hover:underline"
+      >
+        {row.original.name}
+      </Link>
+    )
+  }
+}
   
+if (c.accessorKey === 'Top_Products' && tableName === 'reports') {
+  return {
+    ...c,
+    cell: () => 'View Top Products'
+  }
+}
+
+
+if(c.accessorKey === 'relavantproducts' && tableName === 'categories'){
+  return{
+    ...c,
+    cell : ({row})=>(
+      <Link href={row.original.relavantproducts} className="hover:underline">
+        View Related Products
+      </Link>
+    )
+  }
+}
 
   return c
  })

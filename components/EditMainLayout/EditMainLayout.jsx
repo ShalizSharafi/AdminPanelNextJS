@@ -5,7 +5,7 @@ import DynamicBasicInformation from '../utilities/dynamicEditUtilities/DynamicBa
 export default function EditMainLayout({brand}) {
   return (
     <div className='w-full rounded-2xl bg-white p-5'>
-      <DynamicPageHeader headertitle='Edit Product' href='/'/>
+      <DynamicPageHeader headertitle='Edit Product' />
       <DynamicBasicInformation brand={brand}/>
     </div>
   )

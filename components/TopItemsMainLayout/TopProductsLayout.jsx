@@ -5,7 +5,7 @@ import TopProductBase from '../utilities/TopItemsUtilities/TopProductBase'
 export default function TopProductsLayout({products}) {
   return (
     <div className='w-full rounded-2xl  bg-white p-5'>
-        <DynamicPageHeader headertitle="Top Products" href='/'/>
+        <DynamicPageHeader headertitle="Top Products" />
         <TopProductBase products={products}/>
     </div>
   )

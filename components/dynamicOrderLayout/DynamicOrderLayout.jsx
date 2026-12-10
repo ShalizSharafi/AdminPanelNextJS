@@ -5,7 +5,7 @@ import DynamicOrderBase from '../utilities/dynamicOrdersUtilities/DynamicOrderBa
 export default function DynamicOrderLayout({orders,orderItems}) {
   return (
     <div className='w-full rounded-2xl bg-white p-5'>
-    <DynamicPageHeader href='/admin/orders' headertitle='Order Details'/>
+    <DynamicPageHeader  headertitle='Order Details'/>
     <DynamicOrderBase orders={orders} orderItems={orderItems} />
     </div>
   )

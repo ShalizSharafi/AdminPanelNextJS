@@ -5,7 +5,7 @@ import DynamicProductsBasicInfo from '../utilities/dynamicProductUtilities/Dynam
 export default function DynamicProductsMainLayout({src,category,productname,shortdesc,brandname}) {
   return (
     <div className='w-full rounded-2xl bg-white p-5'>
-      <DynamicPageHeader headertitle='Product Details' href='/admin/products'/>
+      <DynamicPageHeader headertitle='Product Details' />
       <DynamicProductsBasicInfo src={src} category={category} productname={productname} shortdesc={shortdesc} brandname={brandname}/>
     </div>
   )

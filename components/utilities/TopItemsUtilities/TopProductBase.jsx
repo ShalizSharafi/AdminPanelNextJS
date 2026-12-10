@@ -1,7 +1,8 @@
 import React from 'react'
-import { Card,CardContent,CardHeader,CardTitle,Separator } from '@/components/ui/card'
+import { Card,CardContent,CardHeader,CardTitle } from '@/components/ui/card'
 import CustomeTable from '../tableUtilities/CustomeTable'
 import TopProductsImages from './TopProductsImages'
+import { Separator } from '@/components/ui/separator'
 
 export default function TopProductBase({products}) {
   const tableHeadColumns = [
@@ -31,7 +32,7 @@ export default function TopProductBase({products}) {
         </CardHeader>
         <Separator />
          <div className='flex flex-wrap w-full p-5'>
-        <CustomeTable columns={tableHeadColumns} data={products} bgcolor='bg-[#a5be00]' strokecolor='#679436' topic="user's order statistics" borderColor='border-[#427aa1]' tableName='orders'/>
+        <CustomeTable columns={tableHeadColumns} data={products} bgcolor='bg-[#a5be00]' strokecolor='#679436' topic="user's order statistics" borderColor='border-[#427aa1]' tableName='products'/>
          </div>
         </Card>
     </>
