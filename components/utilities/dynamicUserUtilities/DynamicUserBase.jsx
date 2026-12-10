@@ -9,7 +9,7 @@ import DynamicUserDetails from './DynamicUserDetails'
 import DynamicUserColorfulCards from './DynamicUserColorfulCards'
 import CustomeTable from '../tableUtilities/CustomeTable'
 
-export default function DynamicUserBase({orderCount,username,colorfulNumber,colorfulPercentage}) {
+export default function DynamicUserBase({orderCount,colorfulNumber,colorfulPercentage,user}) {
   return (
     <>
     <Card>
@@ -20,16 +20,17 @@ export default function DynamicUserBase({orderCount,username,colorfulNumber,colo
         <CardContent className="pt-6">
           <div className="flex flex-col gap-6 md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
-              <DynamicUserInfo orderCount={orderCount} username={username}/>
+              <DynamicUserInfo orderCount={orderCount} user={user}/>
               <Separator />
-              <DynamicUserDetails/>
+              <DynamicUserDetails user={user}/>
             </div>
           </div>
         </CardContent>
       </Card>
+
       <Card>
         <CardHeader>
-          <CardTitle>Order History</CardTitle>
+          <CardTitle> User's Order History</CardTitle>
         </CardHeader>
         <Separator />
         <div className='grid grid-cols-2 w-full gap-5 p-5 lg:grid-cols-3'>
@@ -39,7 +40,7 @@ export default function DynamicUserBase({orderCount,username,colorfulNumber,colo
 
          <Card>
         <CardHeader>
-          <CardTitle>Order History table</CardTitle>
+          <CardTitle>User's Order History Details</CardTitle>
         </CardHeader>
         <Separator />
          <div className='flex w-full p-5'>
