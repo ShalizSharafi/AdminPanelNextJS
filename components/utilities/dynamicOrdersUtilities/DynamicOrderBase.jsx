@@ -1,17 +1,22 @@
 
 import React from 'react'
-import DynamicProductsInfo from './DynamicProductsInfo'
-import DynamicProductsDescription from './DynamicProductsDescription'
-import DynamicProductsSmallInfos from './DynamicProductsSmallInfos'
 import { Card } from '@/components/ui/card'
 import { CardHeader } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { CardContent } from '@/components/ui/card'
-import ProductDetailsImage from './ProductDetailsImage'
 import { CardTitle } from '@/components/ui/card'
 import CustomeTable from '../tableUtilities/CustomeTable'
+import DynamicOrderInfo from './DynamicOrderInfo'
 
-export default function DynamicOrderBase({src,category,productname,shortdesc,brandname}) {
+export default function DynamicOrderBase({orderItems}) {
+
+  const tableHeadColumns = [
+  { accessorKey: 'image', header: 'Image' },
+  { accessorKey: 'title', header: 'Product' },
+  { accessorKey: 'quantity', header: 'Quantity' },
+  { accessorKey: 'price', header: 'Unit Price' },
+  { accessorKey: 'subtotal', header: 'Subtotal' },
+]
   return (
     <>
     <Card>
@@ -21,24 +26,22 @@ export default function DynamicOrderBase({src,category,productname,shortdesc,bra
         <Separator />
         <CardContent className="pt-6">
           <div className="flex flex-col gap-6 md:flex-row">
-            <ProductDetailsImage src={src}/>
               <div className="flex flex-1 flex-col gap-4">
-              <DynamicProductsInfo category={category} productname={productname}/>
-              <DynamicProductsDescription shortdesc={shortdesc}/>              
+                {/* //base info */}
+              <DynamicOrderInfo orderItems={orderItems}/>
               <Separator />
-              <DynamicProductsSmallInfos category={category} brandname={brandname}/>
             </div>
           </div>
         </CardContent>
       </Card>
 
-       <Card>
+       <Card className={`mt-5`}>
         <CardHeader>
           <CardTitle>Order History</CardTitle>
         </CardHeader>
-        <div className='w-full flex p-5'>
+        <div className='w-full flex-wrap flex p-5'>
 {/* {It should show the products belonging to this specific order} */}
-       <CustomeTable/>
+       <CustomeTable tableName="orderItems" columns={tableHeadColumns} data={orderItems} topic="Order's Details" bgcolor='bg-[#4e8098]' borderColor='border-[#4e8098]' strokecolor='#4e8098'  />
         </div>
         </Card>
     </>
