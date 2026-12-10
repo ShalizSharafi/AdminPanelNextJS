@@ -9,7 +9,7 @@ import DynamicUserDetails from './DynamicUserDetails'
 import DynamicUserColorfulCards from './DynamicUserColorfulCards'
 import CustomeTable from '../tableUtilities/CustomeTable'
 
-export default function DynamicUserBase({orderCount,colorfulNumber,colorfulPercentage,user}) {
+export default function DynamicUserBase({orderCount,orders,user}) {
   return (
     <>
     <Card>
@@ -28,23 +28,23 @@ export default function DynamicUserBase({orderCount,colorfulNumber,colorfulPerce
         </CardContent>
       </Card>
 
-      <Card>
+      <Card className={`mt-5`}>
         <CardHeader>
           <CardTitle> User's Order History</CardTitle>
         </CardHeader>
         <Separator />
-        <div className='grid grid-cols-2 w-full gap-5 p-5 lg:grid-cols-3'>
-              <DynamicUserColorfulCards colorfulPercentage={colorfulPercentage} colorfulNumber={colorfulNumber}/>
-        </div>
+        
+              <DynamicUserColorfulCards orders={orders}/>
+    
         </Card>
 
-         <Card>
+         <Card className={`mt-5`}>
         <CardHeader>
           <CardTitle>User's Order History Details</CardTitle>
         </CardHeader>
         <Separator />
          <div className='flex w-full p-5'>
-        <CustomeTable columns={tableHeadColumns} data={orders} bgcolor='#D0DFC5' strokecolor='#D0DFC5' topic='orders' borderColor='border-[#D0DFC5]' tableName='orders'/>
+        {/* <CustomeTable columns={tableHeadColumns} data={orders} bgcolor='#D0DFC5' strokecolor='#D0DFC5' topic='orders' borderColor='border-[#D0DFC5]' tableName='orders'/> */}
          </div>
         </Card>
     </>

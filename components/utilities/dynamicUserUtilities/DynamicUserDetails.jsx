@@ -7,7 +7,7 @@ export default function DynamicUserDetails({user}) {
       {labels.map((val)=>{
       return(
                <div key={val}>
-                  <p className="text-sm text-muted-foreground">{val}</p>
+                  <p className="text-sm capitalize text-muted-foreground">{val}</p>
                   <p className="text-sm font-medium">{user[val]}</p>
                 </div>
       )
