@@ -14,9 +14,9 @@ import { Pencil } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { supabase } from '@/lib/supabase'
 import { useRouter } from 'next/navigation'
-import { formatDate } from '@/lib/utilsFunctions/formatDate'
 import Link from 'next/link'
 import { Eye } from 'lucide-react'
+import { formatDate } from '@/lib/utilsFunctions/formatDate'
 
 
 export default function CustomeTable({columns,data,bgcolor,topic,textColor,borderColor,strokecolor,tableName}) {
@@ -84,12 +84,12 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
 
    const formattedColumns = columns.map((c)=>{
     console.log('COLUMN:', c)
-  if(c.accessorKey === 'created_at'){
-    return{
-      ...c,
-      cell: ({row}) =>  formatDate(row.original.created_at),      
-    }
+  if (c.accessorKey === 'created_at' || c.accessorKey === 'date') {
+  return {
+    ...c,
+    cell: ({row}) => formatDate(row.original[c.accessorKey]),
   }
+}
 
   if(c.accessorKey === 'image'){
     return{
@@ -104,7 +104,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     }
   }
 
-  if(c.accessorKey === 'name' && topic === 'products'){
+  if(c.accessorKey === 'name' && tableName === 'products'){
     return{
       ...c,
       cell : ({row})=>(
@@ -118,6 +118,47 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     }
   }
 
+  if(c.accessorKey === 'customer' && tableName === 'orders'){
+    return{
+      ...c,
+      cell:({row})=>(
+         <Link
+        href={`/admin/users/${row.original.user_id}`}
+        className="hover:underline"
+      >
+        {row.original.customer}
+      </Link>
+      )
+    }
+  }
+
+  if(c.accessorKey === 'id' && tableName === 'orders'){
+    return{
+      ...c,
+      cell : ({row})=>(
+         <Link
+        href={`/admin/orders/${row.original.id}`}
+        className="hover:underline"
+      >
+        {row.original.id}
+      </Link>
+      )
+    }
+  }
+
+  if (c.accessorKey === 'name' && tableName === 'users') {
+  return {
+    ...c,
+    cell: ({ row }) => (
+      <Link
+        href={`/admin/users/${row.original.id}`}
+        className="hover:underline"
+      >
+        {row.original.name}
+      </Link>
+    )
+  }
+}
   
 
   return c

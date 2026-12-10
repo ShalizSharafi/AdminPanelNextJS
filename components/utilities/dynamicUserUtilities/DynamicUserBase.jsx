@@ -18,6 +18,8 @@ export default function DynamicUserBase({orderCount,orders,user}) {
   { accessorKey: 'date', header: 'Date' },
   { accessorKey: 'status', header: 'Status' },
 ]
+
+console.log('ORDER DATE:', orders.map(order => order.date))
   return (
     <>
     <Card>
