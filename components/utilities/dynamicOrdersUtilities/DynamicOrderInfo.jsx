@@ -1,7 +1,7 @@
 import React from 'react'
 
-export default function DynamicOrderInfo({orderItems}) {
-       const labels = ['OrderId','Customer','Date','Status','Total']
+export default function DynamicOrderInfo({orders}) {
+       const labels = ['id','customer','date','status','total']
 
   return (
     <div className='grid grid-cols-1 gap-4 sm:grid-cols-3'>
@@ -9,7 +9,7 @@ export default function DynamicOrderInfo({orderItems}) {
        return(
                <div key={val}>
                   <p className="text-sm capitalize text-muted-foreground">{val}</p>
-                  <p className="text-sm font-medium">{orderItems[val]}</p>
+                  <p className="text-sm font-medium">{orders[val]}</p>
                 </div>
        )
       })}

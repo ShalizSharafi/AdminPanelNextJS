@@ -8,7 +8,7 @@ import { CardTitle } from '@/components/ui/card'
 import CustomeTable from '../tableUtilities/CustomeTable'
 import DynamicOrderInfo from './DynamicOrderInfo'
 
-export default function DynamicOrderBase({orderItems}) {
+export default function DynamicOrderBase({orderItems,orders}) {
 
   const tableHeadColumns = [
   { accessorKey: 'image', header: 'Image' },
@@ -17,6 +17,11 @@ export default function DynamicOrderBase({orderItems}) {
   { accessorKey: 'price', header: 'Unit Price' },
   { accessorKey: 'subtotal', header: 'Subtotal' },
 ]
+
+const orderItemsSubTotal = orderItems.map((item)=>({
+  ...item,
+  subtotal: item.price * item.quantity
+}))
   return (
     <>
     <Card>
@@ -28,7 +33,7 @@ export default function DynamicOrderBase({orderItems}) {
           <div className="flex flex-col gap-6 md:flex-row">
               <div className="flex flex-1 flex-col gap-4">
                 {/* //base info */}
-              <DynamicOrderInfo orderItems={orderItems}/>
+              <DynamicOrderInfo orders={orders}/>
               <Separator />
             </div>
           </div>
@@ -41,7 +46,7 @@ export default function DynamicOrderBase({orderItems}) {
         </CardHeader>
         <div className='w-full flex-wrap flex p-5'>
 {/* {It should show the products belonging to this specific order} */}
-       <CustomeTable tableName="orderItems" columns={tableHeadColumns} data={orderItems} topic="Order's Details" bgcolor='bg-[#4e8098]' borderColor='border-[#4e8098]' strokecolor='#4e8098'  />
+       <CustomeTable tableName="orderItems" columns={tableHeadColumns} data={orderItemsSubTotal} topic="Order's Details" bgcolor='bg-[#4e8098]' borderColor='border-[#4e8098]' strokecolor='#4e8098'  />
         </div>
         </Card>
     </>
