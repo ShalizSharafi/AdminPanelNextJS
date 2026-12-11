@@ -207,6 +207,41 @@ if (c.accessorKey === 'relavantproducts' && tableName === 'categories') {
   }
 }
 
+if (c.accessorKey === 'brand' && tableName === 'products') {
+  return {
+    ...c,
+    cell: ({ row }) => (
+      <Link
+        href={`/admin/brands/${row.original.brand}`}
+        className="hover:underline hover:text-blue-300"
+      >
+        {row.original.name}
+      </Link>
+    )
+  }
+}
+
+if (c.accessorKey === 'category' && tableName === 'products') {
+  return {
+    ...c,
+    cell: ({ row }) => {
+  const slug = row.original.category
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+  return (
+    <Link
+      className="hover:underline hover:text-blue-300"
+      href={`/admin/categories/related-products/${slug}`}
+    >
+      {row.original.category}
+    </Link>
+  )
+}
+  }
+}
+
   return c
  })
   

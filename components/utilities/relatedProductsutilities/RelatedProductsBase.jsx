@@ -13,6 +13,8 @@ export default function RelatedProductsBase({categoryName,stats,products}) {
   { accessorKey: 'price', header: 'Price' },
   { accessorKey: 'stock', header: 'Stock' },
 ]
+       const bgs = ['bg-[#6259a6]','bg-[#216bb5]','bg-[#5b9b4f]']
+
   return (
 
       <>
@@ -23,7 +25,7 @@ export default function RelatedProductsBase({categoryName,stats,products}) {
         </CardHeader>
         <Separator />
         <CardContent className="pt-6">
-          <RelatedProductsDetails stats={stats}/>
+          <RelatedProductsDetails bgs={bgs} stats={stats}/>
         </CardContent>
       </Card>
 

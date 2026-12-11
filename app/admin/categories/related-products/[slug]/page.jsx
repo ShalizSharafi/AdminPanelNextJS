@@ -37,7 +37,7 @@ export async function DynamicRelaventProducts({params}) {
     }
   return (
     <div className='mt-20 w-full min-h-screen bg-yellowAwesome/10 flex flex-wrap p-5 '>
-      <RelatedProductsMainLayout stats={stats} products={products} categoryName={category.name} />
+      <RelatedProductsMainLayout stats={stats} products={products} sectionName={category.name} />
     </div>
   )
 }
