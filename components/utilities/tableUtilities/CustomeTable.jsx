@@ -117,7 +117,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       cell : ({row})=>(
          <Link
         href={`/admin/products/${row.original.id}`}
-        className="hover:underline"
+        className="hover:underline hover:text-blue-300"
       >
         {row.original.name}
       </Link>
@@ -131,7 +131,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       cell:({row})=>(
          <Link
         href={`/admin/users/${row.original.user_id}`}
-        className="hover:underline"
+        className="hover:underline hover:text-blue-300"
       >
         {row.original.customer}
       </Link>
@@ -145,7 +145,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       cell : ({row})=>(
          <Link
         href={`/admin/orders/${row.original.id}`}
-        className="hover:underline"
+        className="hover:underline hover:text-blue-300"
       >
         {row.original.id}
       </Link>
@@ -159,7 +159,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     cell: ({ row }) => (
       <Link
         href={`/admin/users/${row.original.id}`}
-        className="hover:underline"
+        className="hover:underline hover:text-blue-300"
       >
         {row.original.name}
       </Link>
@@ -173,7 +173,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     cell: ({ row }) => (
       <Link
         href={`/admin/products/${row.original.product_id}`}
-        className="hover:underline"
+        className="hover:underline hover:text-blue-300"
       >
         {row.original.name}
       </Link>
@@ -189,14 +189,21 @@ if (c.accessorKey === 'Top_Products' && tableName === 'reports') {
 }
 
 
-if(c.accessorKey === 'relavantproducts' && tableName === 'categories'){
-  return{
+if (c.accessorKey === 'relavantproducts' && tableName === 'categories') {
+  return {
     ...c,
-    cell : ({row})=>(
-      <Link href={row.original.relavantproducts} className="hover:underline">
-        View Related Products
-      </Link>
-    )
+    cell: ({ row }) => {
+      const slug = row.original.name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '')
+
+      return (
+        <Link className='hover:underline hover:text-blue-300 ' href={`/admin/categories/related-products/${slug}`}>
+          View Related Products
+        </Link>
+      )
+    }
   }
 }
 
