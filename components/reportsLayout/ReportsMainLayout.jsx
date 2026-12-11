@@ -4,8 +4,10 @@ import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 import { Card,CardTitle,CardHeader,CardContent } from '../ui/card'
 import { Separator } from '@base-ui/react'
 import RevenueChart from '../dashboardLayout/dashboardAnalytics/RevenueChart'
+import TopProductsChart from '../dashboardLayout/dashboardAnalytics/TopProductsChart'
+import TopCategoriesChart from '../dashboardLayout/dashboardAnalytics/TopCategoriesChart'
 ///the data comes inside the layout
-export default function ReportsMainLayout({reports,revenueByMonth}) {
+export default function ReportsMainLayout({reports,revenueByMonth,topCategories}) {
   const tableHeadColumns = [
   { accessorKey: 'Total_Revenue', header: 'Total Revenue' },
   { accessorKey: 'Total_Orders', header: 'Total Orders' },
@@ -30,6 +32,7 @@ const tableData = [reports]
       <CardContent>
         <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
           <RevenueChart data={revenueByMonth}/>
+          <TopCategoriesChart data={topCategories}/>
           </div>
       </CardContent>
     </Card>
