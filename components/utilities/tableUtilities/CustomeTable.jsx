@@ -111,6 +111,27 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     }
   }
 
+  if(c.accessorKey === 'status' && tableName === 'orders'){
+    return{
+      ...c,
+      cell :({row}) =>{
+        const status = row.original.status
+
+        const statusColors = {
+          pending:'bg-[#ff6700] text-white',
+          cancelled:'bg-[#c0c0c0] text-white',
+          completed:'bg-[#004e98] text-white',
+        }
+
+         return (
+        <span className={`px-2 py-1 rounded-xl text-xs font-medium ${statusColors[status?.toLowerCase()] || 'bg-gray-100 text-gray-600'}`}>
+          {status}
+        </span>
+      )
+      }
+    }
+  }
+
   if(c.accessorKey === 'name' && tableName === 'products'){
     return{
       ...c,

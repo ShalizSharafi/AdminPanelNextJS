@@ -1,3 +1,4 @@
+import { formatDate } from '@/lib/utilsFunctions/formatDate'
 import React from 'react'
 
 export default function DynamicOrderInfo({orders}) {
@@ -9,7 +10,7 @@ export default function DynamicOrderInfo({orders}) {
        return(
                <div key={val}>
                   <p className="text-sm capitalize text-muted-foreground">{val}</p>
-                  <p className="text-sm font-medium">{orders[val]}</p>
+                 { val === 'date' ?  (<p className="text-sm font-medium">{formatDate(orders[val])}</p>) :(<p className="text-sm font-medium">{orders[val]}</p>)}
                 </div>
        )
       })}
