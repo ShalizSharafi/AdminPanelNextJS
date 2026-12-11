@@ -242,6 +242,27 @@ if (c.accessorKey === 'category' && tableName === 'products') {
   }
 }
 
+if (c.accessorKey === 'name' && tableName === 'categories') {
+  return {
+    ...c,
+    cell: ({ row }) => {
+  const slug = row.original.name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
+  return (
+    <Link
+      className="hover:underline hover:text-blue-300"
+      href={`/admin/categories/related-products/${slug}`}
+    >
+      {row.original.name}
+    </Link>
+  )
+}
+  }
+}
+
   return c
  })
   
