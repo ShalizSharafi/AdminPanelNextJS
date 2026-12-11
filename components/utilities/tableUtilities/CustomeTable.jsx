@@ -31,7 +31,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
     cell:({row})=>(
        <div className="flex items-center gap-2">
         {/* view */}
-         {['orders', 'categories','users','reports'].includes(tableName) && (
+         {['orders','users','reports'].includes(tableName) && (
         <Button
           className={`${borderColor} border-[0.2px] duration-400 hover:scale-95 cursor-pointer hover:bg-white/50`}
           variant="outline"
@@ -244,7 +244,7 @@ if (c.accessorKey === 'brand' && tableName === 'products') {
     ...c,
     cell: ({ row }) => (
       <Link
-        href={`/admin/brands/${row.original.brand}`}
+        href={`/admin/brands/${encodeURIComponent(row.original.brand)}`}
         className="hover:underline hover:text-blue-300"
       >
         {row.original.brand}

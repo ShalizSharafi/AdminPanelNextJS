@@ -7,7 +7,10 @@ import { notFound } from 'next/navigation'
 export async function DynamicBrand({params}) {
   await connection()
   const {brand} = await params
+  const decodedBrand = decodeURIComponent(brand)
+  console.log('DECODED BRAND:', decodedBrand)
   console.log('BRAND VALUE:', JSON.stringify(brand))
+  console.log('BRAND FROM URL:', brand)
   const supabase = await createClient()
 
   const {data:categories,error} = await supabase.from('categories').select('id,name')
@@ -17,7 +20,7 @@ export async function DynamicBrand({params}) {
   const { data: products, error: productsError } = await supabase
   .from('products')
   .select('id, brand, name, category_id, price, stock, image, rating')
-  .eq('brand', brand)
+  .eq('brand', decodedBrand)
 
 if (productsError) throw new Error(productsError.message)
 
@@ -59,7 +62,7 @@ console.log('PRODUCT ERROR:', productsError)
 
   return (
     <div className='mt-20 w-full min-h-screen bg-yellowAwesome/10 flex flex-wrap p-5 '>
-          <BrandLayout products={productsWithCategory} sectionName={brand} stats={stats}/>
+          <BrandLayout products={productsWithCategory} sectionName={decodedBrand} stats={stats}/>
         </div>
   )
 }
