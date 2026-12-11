@@ -1,24 +1,40 @@
-import React from 'react'
-import { SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Select } from '@/components/ui/select'
-import { SelectContent } from '@/components/ui/select'
 
-export default function CustomeFiltering({table,bgcolor,textColor}) {
+import React from 'react'
+import { ArrowUp, ArrowDown } from 'lucide-react'
+
+export default function CustomeFiltering({table,bgcolor,textColor,tableName}) {
+
+  if(tableName === 'reports') return null
+  const sortableColumns = table.getAllLeafColumns().filter((column) =>
+    column.getCanSort() &&
+    !['id', 'image', 'relavantproducts', 'actions'].includes(column.id)
+  )
+
   return (
- <>
-       <Select onValueChange={(value)=>{
-        if(value === 'new') table.setSorting([{id:'created_at',desc:true}])
-        if(value === 'old') table.setSorting([{id:'created_at',desc:false}])
-       }}>
-       <SelectTrigger className={`border-blackAwesome/20 text-white cursor-pointer ${bgcolor}`}>
-              <SelectValue className={`text-white`} placeholder='Date'/>
-       </SelectTrigger>
-      
-       <SelectContent >
-       <SelectItem className={`${textColor}`} value="new">New</SelectItem>
-      <SelectItem className={`${textColor}`} value="old">Old</SelectItem>       
-       </SelectContent>    
-       </Select> 
- </>    
+    <div className="flex flex-wrap justify-end gap-3">
+      {sortableColumns.map((column) => {
+        const header = typeof column.columnDef.header === 'string'
+          ? column.columnDef.header
+          : column.id
+
+        const sorted = column.getIsSorted()
+
+        return (
+          <button
+            key={column.id}
+            onClick={() => column.toggleSorting(sorted === 'asc')}
+            className={` cursor-pointer duration-400 text-white flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium ${bgcolor} ${textColor} hover:opacity-80 transition-opacity`}
+          >
+            {header}
+
+            {sorted === 'asc' ? (
+              <ArrowUp size={15} />
+            ) : sorted === 'desc' ? (
+              <ArrowDown size={15} />
+            ) : null}
+          </button>
+        )
+      })}
+    </div>
   )
 }

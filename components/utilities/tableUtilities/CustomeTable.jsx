@@ -33,7 +33,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
         {/* view */}
          {['orders', 'categories','users','reports'].includes(tableName) && (
         <Button
-          className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+          className={`${borderColor} border-[0.2px] duration-400 hover:scale-95 cursor-pointer hover:bg-white/50`}
           variant="outline"
           asChild
         >
@@ -56,7 +56,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
       )}
 
       {/* edit */}
-      { ['products','reports'].includes(tableName) && <Button  className={`${borderColor} border-[0.2px] cursor-pointer hover:bg-white`}
+      { ['products','reports'].includes(tableName) && <Button  className={`${borderColor} border-[0.2px] duration-400 hover:scale-95  cursor-pointer hover:bg-white`}
     variant="outline"
     asChild >
          <Link
@@ -81,7 +81,7 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
         }
         console.log('DELETED DATA:', deletedData,)
   console.log('DELETE ERROR:', error)
-      }} className={`cursor-pointer bg-transparent duration-400 hover:bg-blackAwesome/20`} variant="destructive">
+      }} className={`cursor-pointer bg-transparent hover:bg-blackAwesome/20 duration-400 hover:scale-95 `} variant="destructive">
         <Trash2 stroke='#2e2e2e'/>
       </Button>
      )}
@@ -205,7 +205,18 @@ export default function CustomeTable({columns,data,bgcolor,topic,textColor,borde
 if (c.accessorKey === 'Top_Products' && tableName === 'reports') {
   return {
     ...c,
-    cell: () => 'View Top Products'
+    cell: ({ row }) => {
+      console.log('REPORT ROW:', row.original)
+
+      return (
+        <Link
+          className="hover:underline hover:text-blue-300"
+          href="/admin/reports/top-products"
+        >
+          View Top Products
+        </Link>
+      )
+    }
   }
 }
 
@@ -288,7 +299,7 @@ if (c.accessorKey === 'name' && tableName === 'categories') {
  })
   
 
- const tableColumns = [
+ const tableColumns = tableName === 'reports' ? formattedColumns : [
   ...formattedColumns,
   tableColumnsAction,
  ]
@@ -324,7 +335,7 @@ onGlobalFilterChange : setGlobalFilter,
   
   return (
    <>
-   <CustomeTablePageTop textColor={textColor} bgcolor={bgcolor} table={table} topic={topic} borderColor={borderColor} strokecolor={strokecolor} />
+   <CustomeTablePageTop textColor={textColor} bgcolor={bgcolor} table={table} topic={topic} tableName={tableName} borderColor={borderColor} strokecolor={strokecolor} />
      
         <Table className="min-w-150">
       <CustomeTableHeader bgcolor={bgcolor} table={table} />

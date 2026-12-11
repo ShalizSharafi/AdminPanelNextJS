@@ -18,14 +18,22 @@ export default function CustomeTableHeader({table,bgcolor}) {
               </TableHead>
 
 
-              {innerHeads.map((i)=>{
-                     return(
-                            <TableHead className={`text-white`} key={i.id}>{flexRender(
-  i.column.columnDef.header,
-  i.getContext()
-)}</TableHead>
-                     )
-              })}
+              {innerHeads.map((i) => (
+  <TableHead
+    className={`text-white ${
+      i.column.getCanSort() ? 'cursor-pointer select-none' : ''
+    }`}
+    key={i.id}
+    onClick={i.column.getToggleSortingHandler()}
+  >
+    {flexRender(i.column.columnDef.header, i.getContext())}
+
+    {{
+      asc: ' ↑',
+      desc: ' ↓',
+    }[i.column.getIsSorted()] ?? null}
+  </TableHead>
+))}
               
        </TableRow>
               )
@@ -33,3 +41,7 @@ export default function CustomeTableHeader({table,bgcolor}) {
   </TableHeader>
   )
 }
+
+
+// i.column gives us the column object associated with that header.
+// getCanSort(), getToggleSortingHandler(), and getIsSorted() are TanStack Table methods
