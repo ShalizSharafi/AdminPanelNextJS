@@ -8,12 +8,12 @@ import { getAnalytics } from '@/lib/API/getAnalytics'
 async function Orders() {
        await connection()
        const supabase = await createClient()
-       const {orderStatus} = await getAnalytics()
+       const {orderStatus,revenueByMonth} = await getAnalytics()
        const {data,error} = await supabase.from('orders').select('*').order('total')
        if(error) throw new Error (error.message)
        return(
              <div className='mt-20 w-full min-h-screen bg-blackAwesome/10 flex flex-wrap p-5 '>
-              <OrdersMainLayout orderStatus={orderStatus} orders={data}/> 
+              <OrdersMainLayout revenueByMonth={revenueByMonth} orderStatus={orderStatus} orders={data}/> 
              </div>
        )
 }

@@ -4,9 +4,10 @@ import CustomeTable from '../utilities/tableUtilities/CustomeTable'
 import OrderStatusChart from '../dashboardLayout/dashboardAnalytics/OrderStatusChart'
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
 import { Separator } from '@base-ui/react'
+import RevenueChart from '../dashboardLayout/dashboardAnalytics/RevenueChart'
 
 ///the data comes inside the layout
-export default function OrdersMainLayout({orders,orderStatus}) {
+export default function OrdersMainLayout({orders,orderStatus,revenueByMonth}) {
   const tableHeadColumns = [
   {
     accessorKey: 'id',
@@ -48,7 +49,7 @@ export default function OrdersMainLayout({orders,orderStatus}) {
       <CardContent>
         <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
           <OrderStatusChart data={orderStatus}/>
-          
+          <RevenueChart data={revenueByMonth}/>
           </div>
       </CardContent>
     </Card>

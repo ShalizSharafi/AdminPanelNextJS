@@ -9,14 +9,14 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-const COLORS = ['#088178', '#F5C451', '#E85D75']
+const COLORS = ['#3a6ea5', '#c0c0c0', '#ff6700']
 
 export default function OrderStatusChart({ data }) {
 
   return (
     <div className="w-full rounded-2xl bg-white p-5 shadow-sm">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold">Order Status</h2>
+        <h2 className="text-lg font-semibold">Orders Status</h2>
         <p className="text-sm text-muted-foreground">
           Distribution of orders
         </p>
@@ -31,7 +31,7 @@ export default function OrderStatusChart({ data }) {
               nameKey="status"
               cx="50%"
               cy="50%"
-              outerRadius={100}
+              outerRadius={120}
               label
             >
               {data?.map((entry, index) => (
