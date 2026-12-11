@@ -34,7 +34,7 @@ export default function BrandBase({sectionName,stats,products}) {
         <CardTitle>{`All Products Under${sectionName}`}</CardTitle>
         </CardHeader>
         <Separator />
-        <CardContent className="pt-6">
+        <CardContent>
           <CustomeTable columns={tableHeadColumns} borderColor='border-[#30638e]' bgcolor='bg-[#00798c]' tableName='products' data={products} strokecolor='#d1495b' topic='All Brand Products'/>
         </CardContent>
       </Card>

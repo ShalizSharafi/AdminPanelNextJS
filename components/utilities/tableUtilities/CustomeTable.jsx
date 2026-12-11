@@ -215,7 +215,7 @@ if (c.accessorKey === 'brand' && tableName === 'products') {
         href={`/admin/brands/${row.original.brand}`}
         className="hover:underline hover:text-blue-300"
       >
-        {row.original.name}
+        {row.original.brand}
       </Link>
     )
   }
