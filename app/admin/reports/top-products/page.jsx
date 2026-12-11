@@ -25,7 +25,7 @@ export default async function page() {
     }))
     .filter((product) => product.quantitySold > 0)
     .sort((a, b) => b.quantitySold - a.quantitySold)
-    .slice(0, 5)
+    .slice(0, 10)
 
     return (
         <div className='mt-20 w-full min-h-screen bg-brandBlue/10 flex flex-wrap p-5 '>

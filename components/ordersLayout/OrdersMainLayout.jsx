@@ -1,9 +1,12 @@
 import React from 'react'
 import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
+import OrderStatusChart from '../dashboardLayout/dashboardAnalytics/OrderStatusChart'
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card'
+import { Separator } from '@base-ui/react'
 
 ///the data comes inside the layout
-export default function OrdersMainLayout({orders}) {
+export default function OrdersMainLayout({orders,orderStatus}) {
   const tableHeadColumns = [
   {
     accessorKey: 'id',
@@ -37,7 +40,21 @@ export default function OrdersMainLayout({orders}) {
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
     <PagesTitle textColor='text-blackAwesome' topic='orders'/>
+    <Card className={`mt-5`}>
+      <CardHeader>
+        <CardTitle>Order's Analytics</CardTitle>
+      </CardHeader>
+      <Separator/>
+      <CardContent>
+        <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
+          <OrderStatusChart data={orderStatus}/>
+          
+          </div>
+      </CardContent>
+    </Card>
     <CustomeTable columns={tableHeadColumns} data={orders} bgcolor='bg-blackAwesome' strokecolor='#2d2d2d' topic='orders' borderColor='border-blackAwesome' tableName='orders'/>
+    
+    
     </div>
 
   )

@@ -12,6 +12,7 @@ import {
 const COLORS = ['#088178', '#F5C451', '#E85D75']
 
 export default function OrderStatusChart({ data }) {
+
   return (
     <div className="w-full rounded-2xl bg-white p-5 shadow-sm">
       <div className="mb-6">
