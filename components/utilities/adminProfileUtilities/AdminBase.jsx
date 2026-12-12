@@ -12,6 +12,8 @@ export default function AdminBase() {
   const profile = useAdminProfileStore((state)=>state.profile)
   const updateProfile = useAdminProfileStore((state)=>state.updateProfile)
   const [formData,setFormData] = useState(profile)//formData contains a copy of the profile object
+const [validatePassword, setValidatePassword] = useState(() => () => true)
+const [resetPassword, setResetPassword] = useState(0)
 
   useEffect(()=>{
     setFormData(profile)
@@ -20,17 +22,20 @@ export default function AdminBase() {
   const handleChange = (e)=>{
       setFormData({
         ...formData,
-        [e.target.value] : [e.target.name]
+        [e.target.name] : [e.target.value]
       })
   }
 
   const handleSave = ()=>{
-    updateProfile(formData)
+    const isPasswordValid = validatePassword()
+  if (!isPasswordValid) return
+  updateProfile(formData)
   }
 
-  const handleCancel = ()=>{
-    setFormData(profile)
-  }
+  const handleCancel = () => {
+  setFormData(profile)
+  setResetPassword((prev) => prev + 1)
+}
 
   const handlePhotoChange = (e) => {
   const file = e.target.files[0]
@@ -82,7 +87,7 @@ export default function AdminBase() {
               </CardHeader>
               <Separator/>
               <CardContent>
-               <AdminPassword/>
+               <AdminPassword  reset={resetPassword} onValidate={setValidatePassword}/>
             <AdminProfileActions handleSave={handleSave}
         handleCancel={handleCancel}/>
               </CardContent>

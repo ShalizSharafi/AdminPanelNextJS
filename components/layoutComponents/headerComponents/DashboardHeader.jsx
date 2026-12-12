@@ -24,7 +24,7 @@ export default function DashboardHeader() {
     <Hamburger/>
 
     </div>
-    <div className='flex *:border w-2/3 gap-2.5 px-5 lg:w-1/2 items-center justify-end'>
+    <div className='flex  w-2/3 gap-2.5 px-5 lg:w-1/2 items-center justify-end'>
     <DashboardHeaderProfilePicture src={profile.src}/>
     <DashboardHeaderUserInfo role={profile.role} name={profile.name}/>
     </div>

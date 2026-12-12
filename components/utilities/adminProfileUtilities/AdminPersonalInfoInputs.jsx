@@ -7,7 +7,7 @@ const floatingLabel ="absolute -top-2 left-5 z-10 bg-background px-1 text-xs tex
 const pillField = "h-14 w-full rounded-full px-5"
 
 
-export default function AdminPersonalInfoInputs({handleChange}) {
+export default function AdminPersonalInfoInputs({handleChange,formData}) {
       const labels = [
     { label: 'Name', name: 'name' },
     { label: 'Email', name: 'email' },
@@ -22,7 +22,7 @@ export default function AdminPersonalInfoInputs({handleChange}) {
                      <Label htmlFor={val.name} className={floatingLabel}>
                                              {val.label}
                      </Label>
-<Input id={val.name} placeholder={val.label} className={pillField}  name={val.name} onChange={handleChange} />
+<Input id={val.name} placeholder={val.label} className={pillField}  name={val.name} onChange={handleChange} value={formData[val.name] ?? ''} />
                                          </div>
               )
        })}
