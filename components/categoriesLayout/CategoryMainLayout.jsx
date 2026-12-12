@@ -34,7 +34,7 @@ export default function CategoryMainLayout({categories,topCategories}) {
       <Separator/>
       <CardContent>
         <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
-          <TopProductsChart data={topCategories}/>
+          <TopProductsChart tableName='categories' data={topCategories}/>
           </div>
       </CardContent>
     </Card>

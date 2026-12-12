@@ -11,9 +11,9 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
-export default function TopProductsChart({ data }) {
+export default function TopProductsChart({ data,tableName }) {
   return (
-    <div className="w-full rounded-2xl bg-white p-5 shadow-sm">
+    <div className={`w-full rounded-2xl bg-white p-5 shadow-sm ${tableName === 'categories' ? 'col-span-2' :''}`}>
       <div className="mb-6">
         <h2 className="text-lg font-semibold">Top Products</h2>
         <p className="text-sm text-muted-foreground">
@@ -31,7 +31,7 @@ export default function TopProductsChart({ data }) {
 
             <Bar
               dataKey="sold"
-              fill="#088178"
+              fill={`${tableName === 'categories' ? '#ff6b6b': '#d98ca6'}`}
               radius={[6, 6, 0, 0]}
             />
           </BarChart>
