@@ -25,7 +25,7 @@ export default function CustomeFiltering({table,bgcolor,textColor,tableName}) {
             onClick={() => column.toggleSorting(sorted === 'asc')}
             className={` cursor-pointer duration-400 text-white flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium ${bgcolor} ${textColor} hover:opacity-80 transition-opacity`}
           >
-            {header}
+            sort by {header}
 
             {sorted === 'asc' ? (
               <ArrowUp size={15} />

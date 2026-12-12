@@ -8,14 +8,20 @@ const pillField = "h-14 w-full rounded-full px-5"
 
 export default function AdminPersonalInfoInputs() {
        const labels = ['Name','Last Name','Email','Phone']
-       {labels.map((val)=>{
+       return(
+              <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+                     {labels.map((val)=>{
               return(
-                     <div className="relative">
-                                           <Label htmlFor="full-name" className={floatingLabel}>
-                                             Full name
-                                           </Label>
-                                           <Input id="full-name" placeholder="Full name" className={pillField} />
+                     <div key={val} className="relative">
+                     <Label htmlFor={val} className={floatingLabel}>
+                                             {val}
+                     </Label>
+<Input id={val} placeholder={val} className={pillField} />
                                          </div>
               )
        })}
+                  </div>
+       )
 }
+
+

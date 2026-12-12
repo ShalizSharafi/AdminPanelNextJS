@@ -1,9 +1,9 @@
 import React from 'react'
 import { Card,CardContent,CardHeader,CardTitle } from '@/components/ui/card'
-import AdminPersonalInfoInputs from './AdminPersonalInfoInputs'
 import AdminPassword from './AdminPassword'
 import AdminProfileActions from './AdminProfileActions'
 import AminPhotoUpload from './AminPhotoUpload'
+import AdminPersonalInfoInputs from './AdminPersonalInfoInputs'
 
 export default function AdminBase() {
   return(
@@ -19,9 +19,7 @@ export default function AdminBase() {
                   {/* ---- END: User photo upload ---- */}
 
                   {/* ---- Personal fields (2 columns) ---- */}
-                  <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
                     <AdminPersonalInfoInputs/>
-                  </div>
                   {/* ---- END: Personal fields ---- */}
                 </div>
               </CardContent>
@@ -33,9 +31,7 @@ export default function AdminBase() {
               </CardHeader>
               <CardContent>
                 {/* No floating labels here — placeholders only, like the demo */}
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                  <AdminPassword/>
-                </div>
+               <AdminPassword/>
               </CardContent>
             </Card>
 
