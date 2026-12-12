@@ -7,7 +7,7 @@ import TopProductsChart from './dashboardAnalytics/TopProductsChart'
 import { getAnalytics } from '@/lib/API/getAnalytics'
 
 export default async function DashboardMainLayout() {
-  const {orderStatus,revenueByMonth,topCategories} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
+  const {orderStatus,revenueByMonth,topCategories,topProducts} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
   return (
     <section className='w-full content-start flex rounded-2xl gap-5 flex-wrap min-h-screen bg-white p-5'>
     <div className='w-full'>
@@ -18,7 +18,7 @@ export default async function DashboardMainLayout() {
       <OrderStatusChart data={orderStatus}/>
       <RevenueChart data={revenueByMonth}/>
       <TopCategoriesChart data={topCategories}/>
-      <TopProductsChart/>
+      <TopProductsChart data={topProducts}/>
       </div>
       <div className='w-full'>
       {/* order table, then by clicking on view we are going to be able to track the user's orders history, like what they have ordered. */}

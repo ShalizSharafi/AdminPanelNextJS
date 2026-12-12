@@ -5,9 +5,10 @@ import { Card,CardTitle,CardHeader,CardContent } from '../ui/card'
 import { Separator } from '@base-ui/react'
 
 import TopCategoriesChart from '../dashboardLayout/dashboardAnalytics/TopCategoriesChart'
+import TopProductsChart from '../dashboardLayout/dashboardAnalytics/TopProductsChart'
 
 ///the data comes inside the layout
-export default function ProductsMainLayout({products,topCategories}) {
+export default function ProductsMainLayout({products,topCategories,topProducts}) {
  const tableHeadColumns = [
   {
     accessorKey: 'id',
@@ -57,6 +58,7 @@ export default function ProductsMainLayout({products,topCategories}) {
       <CardContent>
         <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
           <TopCategoriesChart data={topCategories}/>
+          <TopProductsChart data={topProducts}/>
           </div>
       </CardContent>
     </Card>

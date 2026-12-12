@@ -7,13 +7,13 @@ import { getAnalytics } from '@/lib/API/getAnalytics'
 
 async function Products() {
        await connection()
-       const {topCategories} = await getAnalytics()
+       const {topCategories,topProducts} = await getAnalytics()
        const supabase = await createClient()
        const {data,error} = await supabase.from('products').select('*').order('name')
        if(error) throw new Error (error.message)
        return(
              <div className='mt-20 w-full min-h-screen bg-brandBlue/10 flex flex-wrap p-5 '>
-              <ProductsMainLayout topCategories={topCategories} products={data}/> 
+              <ProductsMainLayout topProducts={topProducts} topCategories={topCategories} products={data}/> 
              </div>
        )
 }

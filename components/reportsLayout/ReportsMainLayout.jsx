@@ -7,7 +7,7 @@ import RevenueChart from '../dashboardLayout/dashboardAnalytics/RevenueChart'
 import TopProductsChart from '../dashboardLayout/dashboardAnalytics/TopProductsChart'
 import TopCategoriesChart from '../dashboardLayout/dashboardAnalytics/TopCategoriesChart'
 ///the data comes inside the layout
-export default function ReportsMainLayout({reports,revenueByMonth,topCategories}) {
+export default function ReportsMainLayout({reports,revenueByMonth,topCategories,topProducts}) {
   const tableHeadColumns = [
   { accessorKey: 'Total_Revenue', header: 'Total Revenue' },
   { accessorKey: 'Total_Orders', header: 'Total Orders' },
@@ -33,6 +33,7 @@ const tableData = [reports]
         <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
           <RevenueChart data={revenueByMonth}/>
           <TopCategoriesChart data={topCategories}/>
+          <TopProductsChart data={topProducts}/>
           </div>
       </CardContent>
     </Card>
