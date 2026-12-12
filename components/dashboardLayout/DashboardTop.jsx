@@ -3,7 +3,7 @@ import React from 'react'
 import ColorfulCards from '../utilities/ColorfulCards'
 import { useSidebar } from '../ui/sidebar'
 
-export default function DashboardTop({colorfulNumber,colorfulPercentage,metrics}) {
+export default function DashboardTop({metrics}) {
        const {state} = useSidebar() 
         const cards = [
     { title: 'Total Sales', number: metrics.totalSales, color: 'bg-colorfulLightGreen' },

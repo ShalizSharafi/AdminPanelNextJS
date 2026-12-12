@@ -11,7 +11,7 @@ async function Users() {
        if(error) throw new Error (error.message)
        return(
              <div className='mt-20 w-full min-h-screen bg-pinkAwesome/10 flex flex-wrap p-5 '>
-              <UsersMainLayout users={data}/> 
+              <UsersMainLayout  users={data}/> 
              </div>
        )
 }

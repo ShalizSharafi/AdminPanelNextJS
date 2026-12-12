@@ -7,6 +7,7 @@ import { getAnalytics } from '@/lib/API/getAnalytics'
 async function Categories() {
          await connection()
          const {topCategories} = await getAnalytics()
+         
  const supabase = await createClient()
  const {data, error} = await supabase.from('categories').select('*').order('name')
  if(error) throw new Error (error.message)

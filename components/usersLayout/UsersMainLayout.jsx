@@ -1,6 +1,7 @@
 import React from 'react'
 import PagesTitle from '../utilities/PagesTitle'
 import CustomeTable from '../utilities/tableUtilities/CustomeTable'
+import DashboardTop from '../dashboardLayout/DashboardTop'
 
 export default function UsersMainLayout({users}) {
       const tableHeadColumns = [
@@ -40,6 +41,7 @@ export default function UsersMainLayout({users}) {
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
     <PagesTitle textColor='text-pinkAwesome' topic='Users'/>
+    
     <CustomeTable columns={tableHeadColumns} data={users} bgcolor='bg-pinkAwesome' strokecolor='#F37A96' topic='users' borderColor='border-pinkAwesome' tableName='users'/>
     </div>
   )
