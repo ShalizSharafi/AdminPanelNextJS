@@ -47,6 +47,9 @@ export  async function DynamicProducts({params}) {
         shortdesc={product.description}
         productname={product.name}
         orderHistory={orderHistory}
+        price={product?.price}
+        stock={product?.stock}
+        rating={product?.rating}
       />
     </div>
   )

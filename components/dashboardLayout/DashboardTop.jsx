@@ -3,16 +3,28 @@ import React from 'react'
 import ColorfulCards from '../utilities/ColorfulCards'
 import { useSidebar } from '../ui/sidebar'
 
-export default function DashboardTop({colorfulNumber,colorfulPercentage}) {
+export default function DashboardTop({colorfulNumber,colorfulPercentage,metrics}) {
        const {state} = useSidebar() 
-       const colorfulTitle =['Total Sales','Total Orders','Total Customers','Pending Orders','Cancelled Orders','Total Products','Products Sold','Average Order Value']
+        const cards = [
+    { title: 'Total Sales', number: metrics.totalSales, color: 'bg-colorfulLightGreen' },
+    { title: 'Total Orders', number: metrics.totalOrders, color: 'bg-colorfulYellow' },
+    { title: 'Total Customers', number: metrics.totalCustomers, color: 'bg-colorfulRed' },
+    { title: 'Pending Orders', number: metrics.pendingOrders, color: 'bg-colorfulPink' },
+    { title: 'Cancelled Orders', number: metrics.cancelledOrders, color: 'bg-colorful-purple-blue' },
+    { title: 'Total Products', number: metrics.totalProducts, color: 'bg-colorfulOrange' },
+    { title: 'Products Sold', number: metrics.productsSold, color: 'bg-colorfulGreen' },
+    { title: 'Average Order Value', number: metrics.averageOrderValue, color: 'bg-colorfulBlue' },
+  ]
   return (
     <div className={`w-full gap-5 grid grid-cols-2   ${state === 'collapsed' ? 'lg:grid-cols-5' :'lg:grid-cols-4'}`}>
-      {['bg-colorfulLightGreen','bg-colorfulYellow','bg-colorfulRed','bg-colorfulPink','bg-colorful-purple-blue','bg-colorfulOrange','bg-colorfulGreen','bg-colorfulBlue'].map((val,i)=>{
-       return(
-              <ColorfulCards colorFulTitle={colorfulTitle[i]} colorfulPercentage={colorfulPercentage} colorfulNumber={colorfulNumber} bgColor={val} key={i}/>
+    
+       {cards.map((val,i)=>{
+        return(
+              <ColorfulCards colorFulTitle={val.title} colorfulNumber={val.number} bgColor={val.color} key={i}/>
        )
-      })}
+       })}
+
     </div>
   )
 }
+

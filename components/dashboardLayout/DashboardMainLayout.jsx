@@ -8,12 +8,32 @@ import { getAnalytics } from '@/lib/API/getAnalytics'
 import SalesPerformanceChart from './dashboardAnalytics/SalesPerformanceChart'
 
 export default async function DashboardMainLayout() {
-  const {orderStatus,revenueByMonth,topCategories,topProducts,salesPerformance} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
+  const {orderStatus,
+              orders,
+              revenueByMonth,
+              topCategories,
+              topProducts,
+              salesPerformance,
+              totalSales,
+              totalOrders,
+              pendingOrders,
+              cancelledOrders,
+              totalProducts,
+              productsSold,
+              averageOrderValue,
+              totalCustomers} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
   return (
     <section className='w-full content-start flex rounded-2xl gap-5 flex-wrap min-h-screen bg-white p-5'>
     <div className='w-full'>
       {/* {wrapped components come here} */}
-      <DashboardTop/>
+      <DashboardTop metrics={{ totalSales,
+    totalOrders,
+    totalCustomers,
+    pendingOrders,
+    cancelledOrders,
+    totalProducts,
+    productsSold,
+    averageOrderValue,}}/>
     </div>
     <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
       <OrderStatusChart data={orderStatus}/>

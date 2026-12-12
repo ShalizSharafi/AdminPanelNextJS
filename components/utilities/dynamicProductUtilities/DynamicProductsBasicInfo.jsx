@@ -10,7 +10,7 @@ import ProductDetailsImage from './ProductDetailsImage'
 import { CardTitle } from '@/components/ui/card'
 import CustomeTable from '../tableUtilities/CustomeTable'
 
-export default function DynamicProductsBasicInfo({src,category,productname,shortdesc,brandname,orderHistory}) {
+export default function DynamicProductsBasicInfo({src,category,productname,shortdesc,brandname,orderHistory,price,stock,rating}) {
   const tableHeadColumns = [
   {
     accessorKey: 'times_ordered',
@@ -39,7 +39,7 @@ export default function DynamicProductsBasicInfo({src,category,productname,short
               <DynamicProductsInfo category={category} productname={productname}/>
               <DynamicProductsDescription shortdesc={shortdesc}/>              
               <Separator />
-              <DynamicProductsSmallInfos category={category} brandname={brandname}/>
+              <DynamicProductsSmallInfos price={price} category={category} brandname={brandname} stock={stock} rating={rating}/>
             </div>
           </div>
         </CardContent>

@@ -11,7 +11,7 @@ export default function CustomeFiltering({table,bgcolor,textColor,tableName}) {
   )
 
   return (
-    <div className="flex flex-wrap justify-end gap-3">
+    <div className="flex  flex-wrap justify-end gap-3">
       {sortableColumns.map((column) => {
         const header = typeof column.columnDef.header === 'string'
           ? column.columnDef.header
