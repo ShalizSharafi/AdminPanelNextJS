@@ -6,8 +6,9 @@ import { Separator } from '@base-ui/react'
 import RevenueChart from '../dashboardLayout/dashboardAnalytics/RevenueChart'
 import TopProductsChart from '../dashboardLayout/dashboardAnalytics/TopProductsChart'
 import TopCategoriesChart from '../dashboardLayout/dashboardAnalytics/TopCategoriesChart'
+import SalesPerformanceChart from '../dashboardLayout/dashboardAnalytics/SalesPerformanceChart'
 ///the data comes inside the layout
-export default function ReportsMainLayout({reports,revenueByMonth,topCategories,topProducts}) {
+export default function ReportsMainLayout({reports,revenueByMonth,topCategories,topProducts,salesPerformance}) {
   const tableHeadColumns = [
   { accessorKey: 'Total_Revenue', header: 'Total Revenue' },
   { accessorKey: 'Total_Orders', header: 'Total Orders' },
@@ -34,6 +35,7 @@ const tableData = [reports]
           <RevenueChart data={revenueByMonth}/>
           <TopCategoriesChart data={topCategories}/>
           <TopProductsChart data={topProducts}/>
+          <SalesPerformanceChart tablenName='reports' data={salesPerformance}/>
           </div>
       </CardContent>
     </Card>

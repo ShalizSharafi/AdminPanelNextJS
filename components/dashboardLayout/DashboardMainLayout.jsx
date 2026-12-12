@@ -5,9 +5,10 @@ import RevenueChart from './dashboardAnalytics/RevenueChart'
 import TopCategoriesChart from './dashboardAnalytics/TopCategoriesChart'
 import TopProductsChart from './dashboardAnalytics/TopProductsChart'
 import { getAnalytics } from '@/lib/API/getAnalytics'
+import SalesPerformanceChart from './dashboardAnalytics/SalesPerformanceChart'
 
 export default async function DashboardMainLayout() {
-  const {orderStatus,revenueByMonth,topCategories,topProducts} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
+  const {orderStatus,revenueByMonth,topCategories,topProducts,salesPerformance} = await getAnalytics() //We're extracting the orderStatus property from  getAnalytics()
   return (
     <section className='w-full content-start flex rounded-2xl gap-5 flex-wrap min-h-screen bg-white p-5'>
     <div className='w-full'>
@@ -16,8 +17,9 @@ export default async function DashboardMainLayout() {
     </div>
     <div className='grid gap-5  w-full grid-cols-1 lg:grid-cols-2'>
       <OrderStatusChart data={orderStatus}/>
-      <RevenueChart data={revenueByMonth}/>
       <TopCategoriesChart data={topCategories}/>
+      <SalesPerformanceChart data={salesPerformance}/>
+      <RevenueChart data={revenueByMonth}/>
       <TopProductsChart data={topProducts}/>
       </div>
       <div className='w-full'>
