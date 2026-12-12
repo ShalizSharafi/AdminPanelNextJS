@@ -1,5 +1,4 @@
 import DashboardMainLayout from '@/components/dashboardLayout/DashboardMainLayout'
-import { createClient } from '@/lib/supabaseServer'
 import { connection } from 'next/server'
 import React, { Suspense } from 'react'
 import { getAnalytics } from '@/lib/API/getAnalytics'
@@ -11,6 +10,7 @@ export const metadata = {
 export async function Dashboard() {
   await connection()
   const {
+    orders,
   orderStatus,
   revenueByMonth,
   topCategories,
@@ -26,9 +26,7 @@ export async function Dashboard() {
   recentOrders,
   totalCustomers,
 } = await getAnalytics()
-  const supabase = await createClient()
-  const {data:orders,error} = await supabase.from('orders').select('id,customer,status,total,date')
-  if(error) throw new Error (error.message)
+  
   return (
     
     <div className='mt-20 p-5 lg:p-10 bg-homedashboardbg'>

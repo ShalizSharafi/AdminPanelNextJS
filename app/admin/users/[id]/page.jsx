@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabaseServer'
 export async function DynamicUser({params}) {
   await connection()
   const {id} = await params
+  console.log('USER ID:', id)
   const supabase = await createClient()
   const {data:user, error} = await supabase.from('users').select('*').eq('id',id).single()
   const {data:orders,error:orderError} = await supabase.from('orders').select('*').eq('user_id',id)
