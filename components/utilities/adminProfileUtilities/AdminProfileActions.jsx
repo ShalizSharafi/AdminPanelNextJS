@@ -4,7 +4,10 @@ import Link from 'next/link'
 
 export default function AdminProfileActions() {
        const buttons = ['Cancel','Save']
-  {buttons.map((val)=>{
+
+  return(
+    <div className="flex justify-end gap-3 mt-5">
+             {buttons.map((val)=>{
        return(
               <Button key={val} variant="outline" className="rounded-full px-6" asChild>
                 {/* TODO: href -> wherever Cancel should go */}
@@ -12,4 +15,7 @@ export default function AdminProfileActions() {
               </Button>
        )
   })}
+            </div>
+  )
+  
 }
