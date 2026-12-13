@@ -5,6 +5,9 @@ A modern, responsive e-commerce admin dashboard built with **Next.js, React, Tai
 ## demo:
 [demo](https://adminpanelnextjs-ashen.vercel.app)
 
+<img width="2880" height="5786" alt="screencapture-adminpanelnextjs-ashen-vercel-app-admin-2026-12-13-02_23_35" src="https://github.com/user-attachments/assets/bd76b42c-35f1-4832-8a75-caeb6a9d0773" />
+
+
 ## ✨ Features
 
 ### Dashboard & Analytics
