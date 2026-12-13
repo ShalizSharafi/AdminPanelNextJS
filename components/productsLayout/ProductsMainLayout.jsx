@@ -42,10 +42,7 @@ export default function ProductsMainLayout({products,topCategories,topProducts})
     accessorKey: 'brand',
     header: 'Brand',
   },
-  {
-    accessorKey: 'created_at',
-    header: 'Date',
-  },
+  
 ]
   return(
     <div className='w-full rounded-2xl bg-white p-5'>
