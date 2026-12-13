@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export default function TopProductsImages({products}) {
   return (
-    <div className='grid grid-cols-3 gap-5 lg:grid-cols-5 w-full'>
+    <div className='grid grid-cols-2 gap-5 lg:grid-cols-5 w-full'>
        {products.map((val)=>{
               return(
                      <figure key={val} className='w-full shadow-md shadow-blackAwesome/20 rounded-2xl hover:scale-95 duration-400 cursor-pointer p-1'>
