@@ -117,10 +117,27 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       {title === 'Welcome Back' && (<FormSpan title={title} span='Demo Logins'/>)}
 
       {title === 'Welcome Back' && (
-        <div className='w-full flex items-center gap-5 '>
-          {['Admin Demo','Seller Demo'].map((item)=> <FormDemoButton key={item} href='/admin' DemoButtonText={item}/>)}
-        </div>
-      )}
+  <div className='w-full flex items-center gap-5'>
+    <button
+      type="button"
+      onClick={async () => {
+        setAuthError('')
+
+        const { error } = await supabase.auth.signInAnonymously()
+
+        if (error) {
+          setAuthError(error.message)
+          return
+        }
+
+        router.push('/admin')
+      }}
+      className='w-full grow py-2 rounded-4xl flex items-center justify-center border-[0.5px] text-foreground/50 border-foreground/20 hover:text-white font-bold hover:bg-foreground/20 duration-400'
+    >
+      Admin Demo
+    </button>
+  </div>
+)}
 
       <FormFooter text={text} option={option} href={href}/>
     </Card>
