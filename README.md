@@ -2,6 +2,9 @@
 
 A modern, responsive e-commerce admin dashboard built with **Next.js, React, Tailwind CSS, and Supabase**. Sellzy provides an interface for managing store data, monitoring business performance, and exploring key e-commerce analytics.
 
+## demo:
+-https://admin-panel-next-dm4s76vw6-shaliz.vercel.app/
+
 ## ✨ Features
 
 ### Dashboard & Analytics
