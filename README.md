@@ -1,4 +1,4 @@
-# Sellzy — E-Commerce Admin Dashboard
+# HourGlass — E-Commerce Admin Dashboard
 
 A modern, responsive e-commerce admin dashboard built with **Next.js, React, Tailwind CSS, and Supabase**. Sellzy provides an interface for managing store data, monitoring business performance, and exploring key e-commerce analytics.
 
