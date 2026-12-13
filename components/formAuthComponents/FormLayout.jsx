@@ -123,7 +123,10 @@ export default function FormLayout({src,alt,title,titleInfo,inputs,btnAction,tex
       onClick={async () => {
         setAuthError('')
 
-        const { error } = await supabase.auth.signInAnonymously()
+        const { data ,error } = await supabase.auth.signInAnonymously()
+
+        console.log('Anonymous login:', data)
+console.log('Anonymous login error:', error)
 
         if (error) {
           setAuthError(error.message)
