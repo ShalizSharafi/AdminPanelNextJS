@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { createClient } from '@/lib/supabaseServer'
 import TopProductsLayout from '@/components/TopItemsMainLayout/TopProductsLayout'
+import { connection } from 'next/server'
 
-export default async function page() {
+export  async function TopProducts() {
+    await connection()
        const supabase = await createClient()
        const {data:products,error:productsError} = await supabase.from('products').select('id,name,image,brand,price,stock')
        const {data:orderItems,error} = await supabase.from('order_items').select('product_id,quantity')
@@ -33,4 +35,12 @@ export default async function page() {
         </div>
        
     )
+}
+
+export default function page() {
+  return (
+    <Suspense fallback={<p>Loading top products...</p>}>
+      <TopProducts/>
+    </Suspense>
+  )
 }
